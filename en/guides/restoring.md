@@ -83,6 +83,12 @@ Every chunk is decrypted and checked against its ID before it's written. Each fi
 
 Restored symbolic links keep their original targets, which can point outside the restore folder.
 
+## When something can't be restored
+
+If your storage has lost or damaged a file's data, or your computer refuses to create a link, Frost leaves that item out and restores everything else. It lists each item with the reason, and `frost restore` exits with `1`. With `--overwrite`, the file already there stays as it is. Another snapshot may still have a good copy.
+
+A snapshot that's damaged itself is left out of the list, and `frost status` names it.
+
 ## Interrupted restores
 
 If a restore stops, because of a lost connection, `Ctrl+C` or the computer sleeping, Frost prints the command that carries on:

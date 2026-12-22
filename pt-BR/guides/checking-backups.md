@@ -45,6 +45,8 @@ A lista mostra seus 10 snapshots mais recentes. A coluna `new` indica quantos da
 frost status --all
 ```
 
+Uma linha `scheduled` aparece quando o último backup agendado falhou antes de chegar aos seus backups, com o motivo.
+
 ## A verificação por amostragem
 
 Depois de cada backup que salva um snapshot, o Frost baixa uma amostra aleatória de blocos, descriptografa cada um e confere se corresponde ao seu ID. Ele também carrega a lista de arquivos do snapshot mais recente e confere se conhece todos os blocos de que ela precisa. Depois de um backup sem nada novo, o Frost só repete a verificação se a última tiver mais de um dia ou tiver encontrado algum problema.
@@ -69,10 +71,10 @@ Isso faz uma verificação nova e ainda compara o registro local de blocos do Fr
 
 A linha health lista o que falhou. Normalmente, isso significa que o armazenamento perdeu ou danificou alguns blocos.
 
-1. Execute `frost backup`. Qualquer bloco perdido cujos dados ainda estejam no seu computador é enviado de novo.
+1. Execute `frost backup`. Qualquer bloco perdido ou danificado cujos dados ainda estejam no seu computador é enviado de novo.
 2. Execute `frost status --verify` para conferir de novo.
 
-Dados que não estão mais no seu computador não podem ser enviados de novo, e os snapshots antigos que precisam deles não poderão ser restaurados por completo. Um backup não substitui automaticamente um bloco que ainda está no armazenamento, mas está danificado. Recupere uma cópia íntegra dos backups do próprio armazenamento ou de uma cópia independente e verifique de novo.
+Dados que não estão mais no seu computador não podem ser enviados de novo, e os snapshots antigos que precisam deles não poderão ser restaurados por completo. As verificações continuam apontando esses blocos até que haja de novo uma cópia íntegra. Eles aparecem como aviso, então os backups seguintes não falham por causa deles. Recupere uma dos backups do próprio armazenamento ou de uma cópia independente e verifique de novo.
 
 ## Snapshots desaparecidos
 

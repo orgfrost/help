@@ -46,7 +46,7 @@ It can't check whether you have a particular known file. Chunk names and chunk b
 
 ## Files on your computer
 
-On macOS and Linux, Frost creates its private files with permissions for your user only. Existing permissions and logs created by the scheduler can differ. On Windows, files inherit your user profile's permissions, except Frost's SSH key, whose folder only your account can open. Keep the config and cache in folders that other users can't read.
+On macOS and Linux, Frost creates its private files with permissions for your user only. Existing permissions and logs created by the scheduler can differ. On Windows, files inherit your user profile's permissions, except Frost's SSH key, whose folder only your account can open. In a config folder you chose yourself, only your account can open the key file and `config.toml` too. Keep the config and cache in folders that other users can't read.
 
 | File | Holds |
 | --- | --- |

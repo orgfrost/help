@@ -108,4 +108,4 @@ Press Enter to back up anyway, or type `n` to stop. For schedules less than 4 ho
 
 ## One at a time
 
-A backup or command-line restore locks its local cache while it runs. If another command needs that cache, Frost says "a backup or restore operation is already in progress; try again when it completes". When the other one is a scheduled backup, it says "a scheduled backup is already running" and when it started. A scheduled backup that finds the cache locked waits up to an hour instead. The snapshot browser releases the cache lock, so it can stay open and restore while a backup runs. Different cache folders and computers have separate locks.
+A backup locks its local cache while it runs. If another command needs that cache, Frost says "a backup is already in progress; try again when it completes". When the other one is a scheduled backup, it says "a scheduled backup is already running" and when it started. A scheduled backup that finds the cache locked waits up to an hour instead. Restores don't need the lock, so you can restore while a backup runs, and the snapshot browser can stay open. Different cache folders and computers have separate locks.

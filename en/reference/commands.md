@@ -110,7 +110,7 @@ frost update [--check]
 
 ## Exit codes
 
-Frost exits with `0` when a command succeeds, and `1` on any error. That includes a backup or a `frost status --verify` whose check finds a problem, so scripts can test the result:
+Frost exits with `0` when a command succeeds, and `1` on any error. That includes a backup whose check finds a new problem, a `frost status --verify` that finds any and a restore that leaves something out, so scripts can test the result:
 
 ```sh
 frost status --verify || echo "Frost check failed" >&2

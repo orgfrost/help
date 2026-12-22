@@ -110,7 +110,7 @@ frost update [--check]
 
 ## Codes de sortie
 
-Frost se termine avec `0` quand une commande réussit, et avec `1` en cas d'erreur. Cela inclut une sauvegarde ou un `frost status --verify` dont la vérification trouve un problème : les scripts peuvent donc tester le résultat.
+Frost se termine avec `0` quand une commande réussit, et avec `1` en cas d'erreur. Cela inclut une sauvegarde dont la vérification trouve un nouveau problème, un `frost status --verify` qui en trouve un, quel qu'il soit, et une restauration qui laisse quelque chose de côté : les scripts peuvent donc tester le résultat.
 
 ```sh
 frost status --verify || echo "Frost check failed" >&2

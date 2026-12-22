@@ -46,7 +46,7 @@ Ele não consegue verificar se você tem um determinado arquivo conhecido. Tanto
 
 ## Arquivos no seu computador
 
-No macOS e no Linux, o Frost cria seus arquivos privados com permissões só para o seu usuário. As permissões existentes e os logs criados pelo agendador podem ser diferentes. No Windows, os arquivos herdam as permissões do seu perfil de usuário, exceto a chave SSH do Frost, cuja pasta só a sua conta consegue abrir. Mantenha a configuração e o cache em pastas que outros usuários não possam ler.
+No macOS e no Linux, o Frost cria seus arquivos privados com permissões só para o seu usuário. As permissões existentes e os logs criados pelo agendador podem ser diferentes. No Windows, os arquivos herdam as permissões do seu perfil de usuário, exceto a chave SSH do Frost, cuja pasta só a sua conta consegue abrir. Em uma pasta de configuração escolhida por você, só a sua conta consegue abrir também o arquivo da chave e o `config.toml`. Mantenha a configuração e o cache em pastas que outros usuários não possam ler.
 
 | Arquivo | Contém |
 | --- | --- |

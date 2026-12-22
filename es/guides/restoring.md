@@ -83,6 +83,12 @@ Cada fragmento se descifra y se compara con su ID antes de escribirlo. Cada arch
 
 Los enlaces simbólicos restaurados conservan sus destinos originales, que pueden apuntar fuera de la carpeta de restauración.
 
+## Cuando algo no se puede restaurar
+
+Si tu almacenamiento ha perdido o dañado los datos de un archivo, o tu equipo se niega a crear un enlace, Frost omite ese elemento y restaura todo lo demás. Muestra cada elemento con el motivo, y `frost restore` termina con `1`. Con `--overwrite`, el archivo que ya estaba ahí se queda como está. Puede que otra instantánea aún tenga una copia en buen estado.
+
+Una instantánea que está dañada ella misma no aparece en la lista, y `frost status` la nombra.
+
 ## Restauraciones interrumpidas
 
 Si una restauración se detiene, por una conexión perdida, `Ctrl+C` o porque el equipo entra en reposo, Frost muestra el comando que la continúa:

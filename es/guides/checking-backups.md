@@ -45,6 +45,8 @@ La lista muestra tus 10 instantáneas más recientes. La columna `new` indica cu
 frost status --all
 ```
 
+Aparece una fila `scheduled` cuando la última copia programada falló antes de llegar a tus copias, con el motivo.
+
 ## La comprobación aleatoria
 
 Después de cada copia que guarda una instantánea, Frost descarga una muestra aleatoria de fragmentos, los descifra uno a uno y comprueba que coinciden con su ID. También carga la lista de archivos de la instantánea más reciente y comprueba que Frost conoce todos los fragmentos que necesita. Después de una copia sin cambios, Frost solo repite la comprobación si la última tiene más de un día o encontró algún problema.
@@ -69,10 +71,10 @@ Esto hace una comprobación aleatoria nueva y además compara el registro local 
 
 La fila health enumera lo que ha fallado. Normalmente significa que tu almacenamiento ha perdido o dañado algunos fragmentos.
 
-1. Ejecuta `frost backup`. Cualquier fragmento perdido cuyos datos sigan en tu equipo se vuelve a subir.
+1. Ejecuta `frost backup`. Cualquier fragmento perdido o dañado cuyos datos sigan en tu equipo se vuelve a subir.
 2. Ejecuta `frost status --verify` para volver a comprobar.
 
-Los datos que ya no están en tu equipo no se pueden volver a subir, y las instantáneas antiguas que los necesitan no se podrán restaurar por completo. Una copia no sustituye automáticamente los fragmentos que siguen en el almacenamiento pero están dañados. Recupera una copia en buen estado de las propias copias de tu almacenamiento o de una copia independiente y vuelve a comprobar.
+Los datos que ya no están en tu equipo no se pueden volver a subir, y las instantáneas antiguas que los necesitan no se podrán restaurar por completo. Las comprobaciones seguirán señalando esos fragmentos hasta que vuelva a haber una copia en buen estado. Aparecen como aviso, así que las copias posteriores no fallan por ellos. Recupérala de las propias copias de tu almacenamiento o de una copia independiente y vuelve a comprobar.
 
 ## Instantáneas desaparecidas
 

@@ -46,7 +46,7 @@ Il ne peut pas vérifier si vous possédez un fichier connu donné. Les noms des
 
 ## Fichiers sur votre ordinateur
 
-Sous macOS et Linux, Frost crée ses fichiers privés avec des autorisations réservées à votre utilisateur. Les autorisations existantes et les journaux créés par le planificateur peuvent être différents. Sous Windows, les fichiers héritent des autorisations de votre profil utilisateur, sauf la clé SSH de Frost, dont seul votre compte peut ouvrir le dossier. Gardez la configuration et le cache dans des dossiers que les autres utilisateurs ne peuvent pas lire.
+Sous macOS et Linux, Frost crée ses fichiers privés avec des autorisations réservées à votre utilisateur. Les autorisations existantes et les journaux créés par le planificateur peuvent être différents. Sous Windows, les fichiers héritent des autorisations de votre profil utilisateur, sauf la clé SSH de Frost, dont seul votre compte peut ouvrir le dossier. Dans un dossier de configuration que vous avez choisi, seul votre compte peut aussi ouvrir le fichier de clé et `config.toml`. Gardez la configuration et le cache dans des dossiers que les autres utilisateurs ne peuvent pas lire.
 
 | Fichier | Contenu |
 | --- | --- |

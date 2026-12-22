@@ -83,6 +83,12 @@ Chaque bloc est déchiffré et comparé à son identifiant avant d'être écrit.
 
 Les liens symboliques restaurés gardent leurs cibles d'origine, qui peuvent pointer hors du dossier de restauration.
 
+## Quand un élément ne peut pas être restauré
+
+Si votre stockage a perdu ou abîmé les données d'un fichier, ou si votre ordinateur refuse de créer un lien, Frost laisse cet élément de côté et restaure tout le reste. Il liste chaque élément avec la raison, et `frost restore` se termine avec `1`. Avec `--overwrite`, le fichier déjà présent reste tel quel. Un autre instantané peut encore contenir une copie intacte.
+
+Un instantané lui-même endommagé n'apparaît pas dans la liste, et `frost status` le nomme.
+
 ## Restaurations interrompues
 
 Si une restauration s'arrête, à cause d'une connexion perdue, de `Ctrl+C` ou de la mise en veille de l'ordinateur, Frost affiche la commande qui la reprend :

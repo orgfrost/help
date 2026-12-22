@@ -10,7 +10,7 @@ Frost can't find `config.toml`. Run `frost init`. If you use `--config-dir` or `
 
 The key file is missing. If this computer already has storage set up, run `frost key import` and type your recovery phrase. Otherwise, run `frost init`.
 
-## "a backup or restore operation is already in progress"
+## "a backup is already in progress"
 
 Another Frost process is using your backups, usually a scheduled backup. When it is one, Frost says "a scheduled backup is already running" and when it started. Wait for it to finish and try again. Deleting Frost's lock file doesn't stop the other process.
 

@@ -110,7 +110,7 @@ frost update [--check]
 
 ## 退出码
 
-命令成功时，Frost 以 `0` 退出；出现任何错误时，以 `1` 退出。备份或 `frost status --verify` 的检查发现问题时，也算作错误，所以脚本可以据此判断结果：
+命令成功时，Frost 以 `0` 退出；出现任何错误时，以 `1` 退出。备份的检查发现新问题、`frost status --verify` 发现任何问题，或者恢复有遗漏的项目时，也算作错误，所以脚本可以据此判断结果：
 
 ```sh
 frost status --verify || echo "Frost check failed" >&2

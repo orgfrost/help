@@ -83,6 +83,12 @@ Cada bloco é descriptografado e conferido com o seu ID antes de ser gravado. Ca
 
 Os links simbólicos restaurados mantêm os destinos originais, que podem apontar para fora da pasta de restauração.
 
+## Quando algo não pode ser restaurado
+
+Se o armazenamento perdeu ou danificou os dados de um arquivo, ou se o computador se recusa a criar um link, o Frost deixa esse item de fora e restaura todo o resto. Ele lista cada item com o motivo, e o `frost restore` termina com `1`. Com `--overwrite`, o arquivo que já estava lá fica como está. Outro snapshot ainda pode ter uma cópia íntegra.
+
+Um snapshot que está danificado fica fora da lista, e o `frost status` mostra qual é.
+
 ## Restaurações interrompidas
 
 Se uma restauração parar, por causa de uma conexão perdida, de `Ctrl+C` ou do computador entrando em repouso, o Frost mostra o comando que continua de onde parou:

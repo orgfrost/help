@@ -45,6 +45,8 @@ The list shows your 10 newest snapshots. The `new` column is how much new data e
 frost status --all
 ```
 
+A `scheduled` row appears when the last scheduled run failed before it reached your backups, with the reason.
+
 ## The spot check
 
 After every backup that saves a snapshot, Frost downloads a random sample of chunks, decrypts each one and checks it matches its ID. It also loads the newest snapshot's file list and checks that Frost knows every chunk it needs. After a backup with nothing new, Frost repeats the check only when the last one is more than a day old or found a problem.
@@ -69,10 +71,10 @@ This runs a fresh spot check, and also compares Frost's local record of your chu
 
 The health row lists what failed. Usually it means your storage lost or damaged some chunks.
 
-1. Run `frost backup`. Any missing chunk whose data is still on your computer is uploaded again.
+1. Run `frost backup`. Any missing or damaged chunk whose data is still on your computer is uploaded again.
 2. Run `frost status --verify` to check again.
 
-Data that's no longer on your computer can't be uploaded again, and older snapshots that need it can't fully restore. A chunk that's still present but damaged isn't automatically replaced by a backup. Recover a good copy from your storage's own backups or an independent copy, and check again.
+Data that's no longer on your computer can't be uploaded again, and older snapshots that need it can't fully restore. Checks keep reporting those chunks until a good copy is back. They show as a warning, so later backups don't fail because of them. Recover one from your storage's own backups or an independent copy, and check again.
 
 ## Missing snapshots
 

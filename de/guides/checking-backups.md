@@ -45,6 +45,8 @@ Die Liste zeigt deine 10 neuesten Snapshots. Die Spalte `new` gibt an, wie viele
 frost status --all
 ```
 
+Eine Zeile `scheduled` erscheint, wenn das letzte geplante Backup fehlgeschlagen ist, bevor es deine Backups erreicht hat, zusammen mit dem Grund.
+
 ## Die Stichprobenprüfung
 
 Nach jedem Backup, das einen Snapshot speichert, lädt Frost eine zufällige Stichprobe von Blöcken herunter, entschlüsselt jeden und prüft, ob er zu seiner ID passt. Außerdem lädt es die Dateiliste des neuesten Snapshots und prüft, ob es jeden Block kennt, den diese braucht. Nach einem Backup ohne Neues wiederholt Frost die Prüfung nur, wenn die letzte älter als einen Tag ist oder ein Problem gefunden hat.
@@ -69,10 +71,10 @@ Das startet eine neue Stichprobenprüfung und vergleicht zusätzlich frosts loka
 
 Die Zeile health listet auf, was fehlgeschlagen ist. Meist heißt das, dass dein Speicher Blöcke verloren oder beschädigt hat.
 
-1. Führ `frost backup` aus. Jeder fehlende Block, dessen Daten noch auf deinem Computer liegen, wird erneut hochgeladen.
+1. Führ `frost backup` aus. Jeder fehlende oder beschädigte Block, dessen Daten noch auf deinem Computer liegen, wird erneut hochgeladen.
 2. Führ `frost status --verify` aus, um noch einmal zu prüfen.
 
-Daten, die nicht mehr auf deinem Computer liegen, lassen sich nicht erneut hochladen, und ältere Snapshots, die sie brauchen, lassen sich nicht vollständig wiederherstellen. Ein Block, der noch vorhanden, aber beschädigt ist, wird beim Backup nicht automatisch ersetzt. Beschaffe eine intakte Kopie aus den eigenen Sicherungen deines Speichers oder aus einer unabhängigen Kopie und prüfe erneut.
+Daten, die nicht mehr auf deinem Computer liegen, lassen sich nicht erneut hochladen, und ältere Snapshots, die sie brauchen, lassen sich nicht vollständig wiederherstellen. Jede weitere Prüfung meldet diese Blöcke, bis wieder eine intakte Kopie da ist. Sie erscheinen als Warnung, spätere Backups schlagen deshalb nicht fehl. Beschaffe eine aus den eigenen Sicherungen deines Speichers oder aus einer unabhängigen Kopie und prüfe erneut.
 
 ## Fehlende Snapshots
 

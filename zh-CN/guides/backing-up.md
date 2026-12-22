@@ -108,4 +108,4 @@ Frost 不会创建文件系统快照或数据库快照。对于总是处于使�
 
 ## 一次只运行一个
 
-备份或命令行恢复在运行时会锁住本地缓存。如果另一个命令也需要使用这份缓存，Frost 会提示 "a backup or restore operation is already in progress; try again when it completes"（已有备份或恢复在运行，请等它结束后再试）。如果另一个是计划备份，Frost 会提示 "a scheduled backup is already running"（计划备份正在运行），并说明它何时开始。计划备份遇到缓存被锁时，则会等待，最多等一小时。快照浏览器会释放缓存锁，所以备份运行时，你仍可打开浏览器并从中恢复。不同的缓存文件夹和不同的电脑各有自己的锁。
+备份在运行时会锁住本地缓存。如果另一个命令也需要使用这份缓存，Frost 会提示 "a backup is already in progress; try again when it completes"（已有备份在运行，请等它结束后再试）。如果另一个是计划备份，Frost 会提示 "a scheduled backup is already running"（计划备份正在运行），并说明它何时开始。计划备份遇到缓存被锁时，则会等待，最多等一小时。恢复不需要这个锁，所以备份运行时你也可以恢复文件，快照浏览器也可以一直开着。不同的缓存文件夹和不同的电脑各有自己的锁。

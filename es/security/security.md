@@ -46,7 +46,7 @@ No puede comprobar si tienes un archivo conocido concreto. Tanto los nombres de 
 
 ## Archivos en tu equipo
 
-En macOS y Linux, Frost crea sus archivos privados con permisos solo para tu usuario. Los permisos existentes y los registros creados por el programador pueden ser distintos. En Windows, los archivos heredan los permisos de tu perfil de usuario, salvo la clave SSH de Frost, cuya carpeta solo puede abrir tu cuenta. Guarda la configuración y la caché en carpetas que otros usuarios no puedan leer.
+En macOS y Linux, Frost crea sus archivos privados con permisos solo para tu usuario. Los permisos existentes y los registros creados por el programador pueden ser distintos. En Windows, los archivos heredan los permisos de tu perfil de usuario, salvo la clave SSH de Frost, cuya carpeta solo puede abrir tu cuenta. En una carpeta de configuración elegida por ti, solo tu cuenta puede abrir también el archivo de la clave y `config.toml`. Guarda la configuración y la caché en carpetas que otros usuarios no puedan leer.
 
 | Archivo | Contiene |
 | --- | --- |

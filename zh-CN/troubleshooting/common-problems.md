@@ -10,7 +10,7 @@ Frost 找不到 `config.toml`。运行 `frost init`。如果你使用了 `--conf
 
 密钥文件不见了。如果这台电脑已经设置好了存储，运行 `frost key import` 并输入你的恢复短语。否则，运行 `frost init`。
 
-## "a backup or restore operation is already in progress"
+## "a backup is already in progress"
 
 另一个 Frost 进程正在使用你的备份，通常是计划备份。如果是计划备份，Frost 会提示 "a scheduled backup is already running"，并说明它何时开始。等它结束后再试。删除 Frost 的锁文件并不能停止那个进程。
 

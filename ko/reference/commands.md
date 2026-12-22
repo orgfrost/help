@@ -110,7 +110,7 @@ frost update [--check]
 
 ## 종료 코드
 
-Frost는 명령어가 성공하면 `0`, 오류가 나면 `1`로 종료합니다. 백업이나 `frost status --verify`의 검사에서 문제가 발견된 경우도 오류에 포함되므로, 스크립트에서 결과를 확인할 수 있습니다.
+Frost는 명령어가 성공하면 `0`, 오류가 나면 `1`로 종료합니다. 백업 검사에서 새 문제가 발견된 경우, `frost status --verify`에서 문제가 발견된 경우, 복원에서 제외된 항목이 있는 경우도 오류에 포함되므로, 스크립트에서 결과를 확인할 수 있습니다.
 
 ```sh
 frost status --verify || echo "Frost check failed" >&2

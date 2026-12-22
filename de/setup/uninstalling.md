@@ -10,7 +10,7 @@ Frost hat keinen Befehl zum Deinstallieren, aber das Entfernen dauert nur ein pa
 frost config set schedule.enabled false
 ```
 
-Damit wird der Auftrag aus dem Zeitplaner deines Betriebssystems entfernt. Meldet Frost, dass der Auftrag entfernt wird, sobald das laufende Backup fertig ist, warte damit bis zum Ende dieses Backups, bevor du weitermachst. Bis dahin meldet `frost status`, dass bereits ein Backup oder eine Wiederherstellung läuft. Unter Linux mit systemd wird außerdem Lingering wieder ausgeschaltet, sofern Frost aufgezeichnet hat, dass es Lingering eingeschaltet hat.
+Damit wird der Auftrag aus dem Zeitplaner deines Betriebssystems entfernt. Meldet Frost, dass der Auftrag entfernt wird, sobald das laufende Backup fertig ist, warte damit bis zum Ende dieses Backups, bevor du weitermachst. Bis dahin meldet `frost status`, dass bereits ein Backup läuft. Unter Linux mit systemd wird außerdem Lingering wieder ausgeschaltet, sofern Frost aufgezeichnet hat, dass es Lingering eingeschaltet hat.
 
 ## 2. Die Dateien von Frost löschen
 

@@ -83,6 +83,12 @@ Jeder Block wird entschlüsselt und mit seiner ID verglichen, bevor er geschrieb
 
 Wiederhergestellte symbolische Links behalten ihre ursprünglichen Ziele, und die können außerhalb des Wiederherstellungsordners liegen.
 
+## Wenn sich etwas nicht wiederherstellen lässt
+
+Hat dein Speicher die Daten einer Datei verloren oder beschädigt, oder weigert sich dein Computer, einen Link anzulegen, lässt Frost dieses Element aus und stellt alles andere wieder her. Es listet jedes Element mit dem Grund auf, und `frost restore` endet mit `1`. Mit `--overwrite` bleibt die vorhandene Datei, wie sie ist. Ein anderer Snapshot enthält vielleicht noch eine intakte Kopie.
+
+Ein Snapshot, der selbst beschädigt ist, fehlt in der Liste, und `frost status` nennt ihn.
+
 ## Unterbrochene Wiederherstellungen
 
 Bricht eine Wiederherstellung ab, wegen einer verlorenen Verbindung, `Ctrl+C` oder weil der Computer in den Ruhezustand geht, gibt Frost den Befehl aus, der sie fortsetzt:

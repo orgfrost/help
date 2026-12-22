@@ -110,7 +110,7 @@ frost update [--check]
 
 ## Exit-Codes
 
-Frost endet mit `0`, wenn ein Befehl erfolgreich war, und mit `1` bei jedem Fehler. Dazu zählt auch ein Backup oder ein `frost status --verify`, dessen Prüfung ein Problem findet. Skripte können das Ergebnis also auswerten:
+Frost endet mit `0`, wenn ein Befehl erfolgreich war, und mit `1` bei jedem Fehler. Dazu zählen auch ein Backup, dessen Prüfung ein neues Problem findet, ein `frost status --verify`, das irgendeins findet, und eine Wiederherstellung, die etwas auslässt. Skripte können das Ergebnis also auswerten:
 
 ```sh
 frost status --verify || echo "Frost check failed" >&2

@@ -10,7 +10,7 @@ Frost가 `config.toml`을 찾지 못했습니다. `frost init`을 실행하세�
 
 키 파일이 없습니다. 이 컴퓨터에 스토리지가 이미 설정되어 있다면 `frost key import`를 실행하고 복구 문구를 입력하세요. 그렇지 않다면 `frost init`을 실행하세요.
 
-## "a backup or restore operation is already in progress"
+## "a backup is already in progress"
 
 다른 Frost 프로세스가 백업을 사용하고 있습니다. 대개 예약된 백업입니다. 그런 경우 Frost는 "a scheduled backup is already running"이라고 표시하고 언제 시작했는지 알려 줍니다. 끝날 때까지 기다렸다가 다시 시도하세요. Frost의 잠금 파일을 지워도 그 프로세스는 멈추지 않습니다.
 

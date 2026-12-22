@@ -46,7 +46,7 @@ Er kann nicht prüfen, ob du eine bestimmte bekannte Datei hast. Sowohl die Bloc
 
 ## Dateien auf deinem Computer
 
-Unter macOS und Linux legt Frost seine privaten Dateien mit Berechtigungen nur für deinen Benutzer an. Vorhandene Berechtigungen und vom Zeitplaner angelegte Protokolle können davon abweichen. Unter Windows übernehmen die Dateien die Berechtigungen deines Benutzerprofils, außer dem SSH-Schlüssel von Frost, dessen Ordner nur dein Konto öffnen kann. Bewahre Konfiguration und Cache in Ordnern auf, die andere Benutzer nicht lesen können.
+Unter macOS und Linux legt Frost seine privaten Dateien mit Berechtigungen nur für deinen Benutzer an. Vorhandene Berechtigungen und vom Zeitplaner angelegte Protokolle können davon abweichen. Unter Windows übernehmen die Dateien die Berechtigungen deines Benutzerprofils, außer dem SSH-Schlüssel von Frost, dessen Ordner nur dein Konto öffnen kann. In einem selbst gewählten Konfigurationsordner kann auch die Schlüsseldatei und `config.toml` nur dein Konto öffnen. Bewahre Konfiguration und Cache in Ordnern auf, die andere Benutzer nicht lesen können.
 
 | Datei | Inhalt |
 | --- | --- |

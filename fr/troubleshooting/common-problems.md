@@ -10,7 +10,7 @@ Frost ne trouve pas `config.toml`. Lancez `frost init`. Si vous utilisez `--conf
 
 Le fichier de clé est absent. Si cet ordinateur a déjà un stockage configuré, lancez `frost key import` et tapez votre phrase de récupération. Sinon, lancez `frost init`.
 
-## « a backup or restore operation is already in progress »
+## « a backup is already in progress »
 
 Un autre processus Frost utilise vos sauvegardes, en général une sauvegarde planifiée. Dans ce cas, Frost affiche « a scheduled backup is already running » et l'heure de son début. Attendez qu'il se termine et réessayez. Supprimer le fichier de verrou de Frost n'arrête pas l'autre processus.
 

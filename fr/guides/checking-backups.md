@@ -45,6 +45,8 @@ La liste affiche vos 10 instantanés les plus récents. La colonne `new` indique
 frost status --all
 ```
 
+Une ligne `scheduled` apparaît quand la dernière sauvegarde planifiée a échoué avant d'atteindre vos sauvegardes, avec la raison.
+
 ## La vérification par échantillonnage
 
 Après chaque sauvegarde qui enregistre un instantané, Frost télécharge un échantillon aléatoire de blocs, les déchiffre un par un et vérifie que chacun correspond à son identifiant. Il charge aussi la liste de fichiers de l'instantané le plus récent et vérifie qu'il connaît chaque bloc dont elle a besoin. Après une sauvegarde sans nouveauté, Frost ne refait la vérification que si la dernière date de plus d'un jour ou a trouvé un problème.
@@ -69,10 +71,10 @@ Cette commande lance une nouvelle vérification et compare en plus la liste loca
 
 La ligne health liste ce qui a échoué. En général, cela signifie que votre stockage a perdu ou abîmé certains blocs.
 
-1. Lancez `frost backup`. Tout bloc manquant dont les données sont encore sur votre ordinateur est renvoyé.
+1. Lancez `frost backup`. Tout bloc manquant ou abîmé dont les données sont encore sur votre ordinateur est renvoyé.
 2. Lancez `frost status --verify` pour vérifier à nouveau.
 
-Les données qui ne sont plus sur votre ordinateur ne peuvent pas être renvoyées, et les anciens instantanés qui en ont besoin ne pourront pas être restaurés entièrement. Une sauvegarde ne remplace pas automatiquement un bloc encore présent mais endommagé. Récupérez une copie intacte dans les propres sauvegardes de votre stockage ou dans une copie indépendante, puis vérifiez à nouveau.
+Les données qui ne sont plus sur votre ordinateur ne peuvent pas être renvoyées, et les anciens instantanés qui en ont besoin ne pourront pas être restaurés entièrement. Les vérifications continuent de signaler ces blocs tant qu'une copie intacte n'est pas revenue. Ils apparaissent comme un avertissement, et les sauvegardes suivantes n'échouent pas à cause d'eux. Récupérez-en une dans les propres sauvegardes de votre stockage ou dans une copie indépendante, puis vérifiez à nouveau.
 
 ## Instantanés manquants
 

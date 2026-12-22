@@ -10,7 +10,7 @@ Frost не находит `config.toml`. Выполните `frost init`. Есл
 
 Файла ключа нет. Если на этом компьютере хранилище уже настроено, выполните `frost key import` и введите фразу восстановления. Иначе выполните `frost init`.
 
-## «a backup or restore operation is already in progress»
+## «a backup is already in progress»
 
 Ваши копии использует другой процесс Frost, обычно копирование по расписанию. В этом случае Frost сообщает "a scheduled backup is already running" и когда оно началось. Дождитесь его завершения и попробуйте снова. Удаление файла блокировки Frost не остановит другой процесс.
 

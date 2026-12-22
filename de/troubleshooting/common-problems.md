@@ -10,7 +10,7 @@ Frost findet `config.toml` nicht. Starte `frost init`. Wenn du `--config-dir` od
 
 Die Schlüsseldatei fehlt. Ist auf diesem Computer schon ein Speicher eingerichtet, führ `frost key import` aus und tipp deine Wiederherstellungsphrase ein. Andernfalls starte `frost init`.
 
-## „a backup or restore operation is already in progress“
+## „a backup is already in progress“
 
 Ein anderer Frost-Prozess nutzt gerade deine Backups, meistens ein geplantes Backup. Ist es eins, meldet Frost „a scheduled backup is already running“ und wann es gestartet ist. Warte, bis er fertig ist, und versuch es dann erneut. Die Sperrdatei von Frost zu löschen beendet den anderen Prozess nicht.
 
