@@ -35,17 +35,26 @@ The first line shows Frost's version, your storage and your key's fingerprint. T
 | next backup | When the next automatic backup is due, or that automatic backups are off |
 | health | The result of the latest spot check |
 | updates | Whether updates are automatic, and whether a new release is out |
-| protected | The files and size in the newest snapshot, and how many snapshots you have |
+| protected | The files and size in the newest snapshot, and how many snapshots you have. When several computers share the storage, it covers only this one |
+| keeping | How many daily, weekly and monthly snapshots Frost keeps, if you've [set that up](#deleting-snapshots) |
 | storage | How much of your storage is used: a Permafrost account against its limit, or the disk of a self-hosted server or local drive. A warning comes first when there is one, such as storage that's nearly full |
 | missing | Snapshots this computer knew about that are no longer in storage |
 
-The list shows your 10 newest snapshots. The `new` column is how much new data each one added. To list them all:
+The list shows your 10 newest snapshots. The `new` column is how much new data each one added. When several computers share the storage, a `computer` column shows which one took each snapshot. To list them all:
 
 ```sh
 frost status --all
 ```
 
 A `scheduled` row appears when the last scheduled run failed before it reached your backups, with the reason.
+
+For scripts and monitoring tools, this prints the same information as JSON, with every snapshot:
+
+```sh
+frost status --json
+```
+
+The [CLI reference](https://github.com/orgfrost/frost/blob/main/docs/CLI.md#json-output) lists its fields.
 
 ## The spot check
 
@@ -78,6 +87,6 @@ Data that's no longer on your computer can't be uploaded again, and older snapsh
 
 ## Missing snapshots
 
-If snapshots this computer knew about are gone from storage, `frost status` says so once. If you moved your backups, point Frost at their new location. See [Moving your backups](#moving-backups). Otherwise they were deleted from your storage.
+If snapshots this computer knew about are gone from storage, `frost status` says so once. Snapshots deleted with Frost, on any computer, don't count. If you moved your backups, point Frost at their new location. See [Moving your backups](#moving-backups). Otherwise something other than Frost deleted them from your storage.
 
 > A spot check samples your backups. It catches problems early, but it can't prove every snapshot will restore. For files you can't afford to lose, keep a second, independent backup too.

@@ -88,9 +88,19 @@ frost config set schedule.catch_up false
 
 超过 1 MiB 的日志会在下一次运行前被清空。`frost status` 也会显示上一次备份是否成功。
 
+## 备份失败时
+
+计划备份失败时，Frost 会显示一条桌面通知并说明原因。如果备份持续失败，每天最多显示一条。在 Linux 上，这需要 `notify-send`。通知在 Windows 上显示在 Windows PowerShell 名下，在 macOS 上显示在 Script Editor 名下。
+
+关闭通知：
+
+```sh
+frost config set notify.failed false
+```
+
 ## 计划任务丢失时
 
-如果计划任务被删除或关闭，`frost status` 会显示 "scheduled job is missing"（计划任务缺失）。用下面的命令恢复它：
+如果计划任务被删除或关闭，`frost status` 会显示 "scheduled job missing"（计划任务缺失）。用下面的命令恢复它：
 
 ```sh
 frost config set schedule.enabled true

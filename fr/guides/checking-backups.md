@@ -35,17 +35,26 @@ La première ligne indique la version de Frost, votre stockage et l'empreinte de
 | next backup | L'heure de la prochaine sauvegarde automatique, ou le fait qu'elles sont désactivées |
 | health | Le résultat de la dernière vérification par échantillonnage |
 | updates | Si les mises à jour sont automatiques, et si une nouvelle version est sortie |
-| protected | Le nombre de fichiers et la taille du dernier instantané, et le nombre total d'instantanés |
+| protected | Le nombre de fichiers et la taille du dernier instantané, et le nombre total d'instantanés. Quand plusieurs ordinateurs partagent le stockage, seul celui-ci est pris en compte |
+| keeping | Le nombre d'instantanés quotidiens, hebdomadaires et mensuels que Frost garde, si vous l'avez [configuré](#deleting-snapshots) |
 | storage | La part de votre stockage utilisée : un compte Permafrost par rapport à sa limite, ou le disque d'un serveur auto-hébergé ou d'un disque local. Un avertissement, s'il y en a un, vient en premier, par exemple pour un stockage presque plein |
 | missing | Des instantanés connus de cet ordinateur qui ne sont plus dans le stockage |
 
-La liste affiche vos 10 instantanés les plus récents. La colonne `new` indique la quantité de données nouvelles ajoutée par chacun. Pour les afficher tous :
+La liste affiche vos 10 instantanés les plus récents. La colonne `new` indique la quantité de données nouvelles ajoutée par chacun. Quand plusieurs ordinateurs partagent le stockage, la colonne `computer` indique lequel a pris chaque instantané. Pour les afficher tous :
 
 ```sh
 frost status --all
 ```
 
 Une ligne `scheduled` apparaît quand la dernière sauvegarde planifiée a échoué avant d'atteindre vos sauvegardes, avec la raison.
+
+Pour les scripts et les outils de surveillance, cette commande affiche les mêmes informations en JSON, avec tous les instantanés :
+
+```sh
+frost status --json
+```
+
+La [référence de la CLI](https://github.com/orgfrost/frost/blob/main/docs/CLI.md#json-output) en liste les champs.
 
 ## La vérification par échantillonnage
 
@@ -78,6 +87,6 @@ Les données qui ne sont plus sur votre ordinateur ne peuvent pas être renvoyé
 
 ## Instantanés manquants
 
-Si des instantanés connus de cet ordinateur disparaissent du stockage, `frost status` le signale une fois. Si vous avez déplacé vos sauvegardes, indiquez à Frost leur nouvel emplacement. Voir [Déplacer vos sauvegardes](#moving-backups). Sinon, c'est qu'ils ont été supprimés de votre stockage.
+Si des instantanés connus de cet ordinateur disparaissent du stockage, `frost status` le signale une fois. Ceux qui ont été supprimés avec Frost, depuis n'importe quel ordinateur, ne comptent pas. Si vous avez déplacé vos sauvegardes, indiquez à Frost leur nouvel emplacement. Voir [Déplacer vos sauvegardes](#moving-backups). Sinon, c'est qu'autre chose que Frost les a supprimés de votre stockage.
 
 > Une vérification par échantillonnage ne contrôle qu'une partie de vos sauvegardes. Elle repère les problèmes tôt, mais ne prouve pas que chaque instantané se restaurera. Pour les fichiers que vous ne pouvez pas vous permettre de perdre, gardez aussi une seconde sauvegarde indépendante.

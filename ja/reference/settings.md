@@ -54,7 +54,12 @@ Frost は `config.toml` のコピーを、指定したエディタで開きま�
 | `schedule.time` | `15:00` | バックアップの時刻 (24 時間制)。詳しくは[自動バックアップ](#scheduling)を参照してください |
 | `schedule.day` | `sunday` | 毎週のバックアップの曜日。`sunday` から `saturday` まで |
 | `schedule.catch_up` | `true` | バックアップを逃したとき、コンピュータが戻ってからバックアップする。`false` なら逃したバックアップはとばす |
+| `keep.daily` | `0` | この日数分、各日の最新のスナップショットを残し、バックアップのあとに残りを削除します。詳しくは[スナップショットの削除](#deleting-snapshots)を参照してください |
+| `keep.weekly` | `0` | 週単位で同じことをします |
+| `keep.monthly` | `0` | 月単位で同じことをします |
 | `verify.sample` | `20` | 抜き取りチェックでダウンロードするチャンクの数。`0` でチェックをオフにします |
+| `notify.failed` | `true` | スケジュールされたバックアップが失敗したときに、デスクトップ通知を表示します |
+| `upload.limit` | `0` | アップロード速度の上限 (メガビット毎秒)。`0` は上限なしです |
 | `update.auto` | `true` | スケジュールされたバックアップのあとに新しいリリースをインストールする。`false` なら知らせるだけです |
 | `storage.backend` | | `permafrost`、`s3`、[セルフホスト](#self-hosted)なら `sftp`、[ローカルドライブ](#local-drive)なら `local` |
 | `storage.sftp.host` | | サーバーの SSH アドレス。たとえば `me@nas.local`、または SSH 設定の `Host` |

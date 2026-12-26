@@ -14,6 +14,10 @@ Le fichier de clé est absent. Si cet ordinateur a déjà un stockage configuré
 
 Un autre processus Frost utilise vos sauvegardes, en général une sauvegarde planifiée. Dans ce cas, Frost affiche « a scheduled backup is already running » et l'heure de son début. Attendez qu'il se termine et réessayez. Supprimer le fichier de verrou de Frost n'arrête pas l'autre processus.
 
+## « is backing up to this storage » ou « snapshots are being deleted from »
+
+Un autre ordinateur qui partage votre stockage est en train de sauvegarder ou de supprimer des instantanés, et les deux ne peuvent pas se chevaucher. Réessayez quand il a terminé. Si cet ordinateur a été éteint en cours de route, son verrou prend fin dans les 30 minutes.
+
 ## « the local encryption key does not match »
 
 Votre stockage contient des sauvegardes faites avec une autre clé. Lancez `frost key verify` et tapez la phrase que vous avez notée pour savoir de quelle clé il s'agit. Si c'est la bonne, lancez `frost key import` avec elle.
@@ -23,6 +27,10 @@ Votre stockage contient des sauvegardes faites avec une autre clé. Lancez `fros
 Des messages comme « has no Frost repository » signifient que vos sauvegardes ne sont pas là où Frost les cherche. L'erreur indique où elles ont été ouvertes pour la dernière fois et comment y revenir. Voir [Déplacer vos sauvegardes](#moving-backups).
 
 Si vos sauvegardes ont disparu de Permafrost alors que votre clé d'accès fonctionne toujours, elles ont très probablement été supprimées avec cette clé. Écrivez sans attendre à care@getfro.st. Si quelqu'un d'autre pourrait avoir votre clé, obtenez-en une nouvelle sur [getfro.st/perma/recover](https://getfro.st/perma/recover).
+
+## « repository format v3 isn't supported by this Frost »
+
+Un autre ordinateur qui partage ce stockage a supprimé des instantanés, et le Frost de cet ordinateur est trop ancien pour ouvrir le stockage depuis. Lancez `frost update`.
 
 ## L'assistant n'arrive pas à se connecter
 
@@ -101,7 +109,7 @@ Vous avez modifié `config.toml`, et Frost n'a pas pu mettre à jour la tâche p
 
 Vous avez changé dans `config.toml` l'endroit où vont les sauvegardes, et Frost a trouvé un problème avec le nouvel emplacement la première fois qu'il l'a utilisé. La suite du message dit lequel. Voir [Déplacer vos sauvegardes](#moving-backups).
 
-## « scheduled job is missing »
+## « scheduled job missing »
 
 La tâche planifiée a été supprimée ou désactivée. Remettez-la en place avec `frost config set schedule.enabled true`.
 

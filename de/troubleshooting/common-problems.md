@@ -14,6 +14,10 @@ Die Schlüsseldatei fehlt. Ist auf diesem Computer schon ein Speicher eingericht
 
 Ein anderer Frost-Prozess nutzt gerade deine Backups, meistens ein geplantes Backup. Ist es eins, meldet Frost „a scheduled backup is already running“ und wann es gestartet ist. Warte, bis er fertig ist, und versuch es dann erneut. Die Sperrdatei von Frost zu löschen beendet den anderen Prozess nicht.
 
+## „is backing up to this storage“ oder „snapshots are being deleted from“
+
+Ein anderer Computer, der sich den Speicher mit diesem teilt, erstellt gerade ein Backup oder löscht Snapshots, und beides darf sich nicht überschneiden. Versuch es erneut, wenn er fertig ist. Wurde der andere Computer mittendrin ausgeschaltet, endet seine Sperre innerhalb von 30 Minuten.
+
 ## „the local encryption key does not match“
 
 In deinem Speicher liegen Backups, die mit einem anderen Schlüssel erstellt wurden. Führ `frost key verify` aus und tipp die Phrase ein, die du aufgeschrieben hast, um herauszufinden, um welchen Schlüssel es geht. Ist es der richtige, führ damit `frost key import` aus.
@@ -23,6 +27,10 @@ In deinem Speicher liegen Backups, die mit einem anderen Schlüssel erstellt wur
 Meldungen wie „has no Frost repository“ bedeuten, dass deine Backups nicht dort liegen, wo Frost sucht. Die Fehlermeldung sagt, wo sie zuletzt geöffnet wurden und wie du wieder zu ihnen kommst. Siehe [Backups verschieben](#moving-backups).
 
 Sind deine Backups aus Permafrost verschwunden, obwohl dein Zugriffsschlüssel noch funktioniert, wurden sie höchstwahrscheinlich mit diesem Schlüssel gelöscht. Schreib sofort an care@getfro.st. Falls jemand anderes deinen Schlüssel haben könnte, hol dir unter [getfro.st/perma/recover](https://getfro.st/perma/recover) einen neuen.
+
+## „repository format v3 isn't supported by this Frost“
+
+Ein anderer Computer, der sich diesen Speicher teilt, hat Snapshots gelöscht, und das Frost auf diesem Computer ist zu alt, um den Speicher seitdem zu öffnen. Führ `frost update` aus.
 
 ## Die Einrichtung kann sich nicht verbinden
 
@@ -101,7 +109,7 @@ Du hast `config.toml` bearbeitet, und Frost konnte den geplanten Auftrag nicht p
 
 Du hast in `config.toml` geändert, wohin Backups gehen, und Frost hat beim ersten Gebrauch ein Problem mit dem neuen Ort gefunden. Der Rest der Meldung sagt, welches. Siehe [Backups verschieben](#moving-backups).
 
-## „scheduled job is missing“
+## „scheduled job missing“
 
 Der geplante Auftrag wurde gelöscht oder ausgeschaltet. Stell ihn mit `frost config set schedule.enabled true` wieder her.
 

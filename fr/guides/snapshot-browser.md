@@ -35,10 +35,13 @@ Les instantanés sont listés du plus récent au plus ancien, regroupés par dat
 | Touche | Effet |
 | --- | --- |
 | `[enter]` | Ouvrir les fichiers de l'instantané |
-| `[d]` | Le comparer à l'instantané précédent |
+| `[d]` | Le comparer à l'instantané précédent du même ordinateur |
 | `[m]` | Le marquer. Appuyez ensuite sur `[d]` sur un autre instantané pour comparer les deux |
+| `[x]` | Le supprimer. Frost indique l'espace que cela libère, et `[y]` confirme |
 
 Une comparaison liste ce qui a été ajouté, supprimé et modifié entre les deux instantanés.
+
+Une suppression est définitive. [Supprimer des instantanés](#deleting-snapshots) explique ce qui part et ce qui reste.
 
 ## Fichiers
 
@@ -52,6 +55,9 @@ Vous voyez vos dossiers et fichiers exactement tels qu'ils étaient dans cet ins
 | `[a]` | Sélectionner ou désélectionner tout le contenu de ce dossier |
 | `[c]` | Vider la sélection |
 | `[r]` | Restaurer la sélection, ou l'élément en surbrillance si rien n'est sélectionné |
+| `[/]` | Chercher un fichier ou un dossier par son nom |
+
+Après `[/]`, tapez une partie d'un nom. Les majuscules ne comptent pas. Ajoutez un `/` pour chercher dans le chemin complet, comme dans `taxes/2025`. Parcourez les résultats avec `[↑]` et `[↓]`, puis appuyez sur `[enter]` pour aller à l'un d'eux dans son dossier.
 
 ## Restaurer
 

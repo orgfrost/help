@@ -39,7 +39,7 @@ Os dados dos serviços S3 foram conferidos na documentação e no código-fonte 
 - **Uma cópia fora de casa.** Um disco ou um servidor em casa pode se perder no mesmo incêndio ou roubo que o seu computador. Um servidor em outro lugar, o Permafrost ou um provedor de nuvem, não. Guarde uma segunda cópia independente de tudo o que for insubstituível em outro lugar.
 - **Custo para restaurar.** Alguns provedores de nuvem cobram pelos downloads. Uma restauração completa baixa tudo, e cada verificação por amostragem baixa uma pequena amostra.
 - **Classes de armazenamento de arquivamento.** O Frost lê os blocos diretamente, então não mova os objetos dele para uma classe de arquivamento que precise ser descongelada antes da leitura.
-- **Exclusão e expiração.** O Frost nunca apaga seus backups. Não crie regras de ciclo de vida nem tarefas de limpeza que apaguem ou façam expirar arquivos da pasta dele, porque os snapshots compartilham blocos.
+- **Exclusão e expiração.** O Frost só apaga snapshots quando você pede, como explica [Apagar snapshots](#deleting-snapshots). Não crie regras de ciclo de vida nem tarefas de limpeza que apaguem ou façam expirar arquivos da pasta dele, porque os snapshots compartilham blocos.
 - **Acesso limitado.** Dê ao Frost uma chave de acesso que só alcance o próprio bucket, ou uma conta no servidor que não consiga mudar mais nada que importe para você.
 
 ## Trocar de armazenamento depois

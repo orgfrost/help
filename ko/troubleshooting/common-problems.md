@@ -14,6 +14,10 @@ Frost가 `config.toml`을 찾지 못했습니다. `frost init`을 실행하세�
 
 다른 Frost 프로세스가 백업을 사용하고 있습니다. 대개 예약된 백업입니다. 그런 경우 Frost는 "a scheduled backup is already running"이라고 표시하고 언제 시작했는지 알려 줍니다. 끝날 때까지 기다렸다가 다시 시도하세요. Frost의 잠금 파일을 지워도 그 프로세스는 멈추지 않습니다.
 
+## "is backing up to this storage" 또는 "snapshots are being deleted from"
+
+스토리지를 함께 쓰는 다른 컴퓨터가 백업하거나 스냅샷을 삭제하는 중이며, 두 작업은 동시에 할 수 없습니다. 끝난 뒤에 다시 시도하세요. 그 컴퓨터가 도중에 꺼졌다면 30분 안에 잠금이 풀립니다.
+
 ## "the local encryption key does not match"
 
 스토리지에 다른 키로 만든 백업이 있습니다. `frost key verify`를 실행하고 적어 둔 복구 문구를 입력해 어떤 키인지 확인하세요. 올바른 키라면 그 문구로 `frost key import`를 실행하세요.
@@ -23,6 +27,10 @@ Frost가 `config.toml`을 찾지 못했습니다. `frost init`을 실행하세�
 "has no Frost repository" 같은 메시지는 Frost가 찾는 곳에 백업이 없다는 뜻입니다. 오류에는 백업을 마지막으로 연 위치와 되돌아가는 방법이 표시됩니다. 자세한 내용은 [백업 옮기기](#moving-backups)를 참고하세요.
 
 액세스 키가 아직 작동하는데 백업이 Permafrost에서 사라졌다면, 그 키로 삭제되었을 가능성이 큽니다. 바로 care@getfro.st로 이메일을 보내세요. 다른 사람이 키를 가지고 있을 수 있다면 [getfro.st/perma/recover](https://getfro.st/perma/recover)에서 새 키를 받으세요.
+
+## "repository format v3 isn't supported by this Frost"
+
+이 스토리지를 함께 쓰는 다른 컴퓨터가 스냅샷을 삭제했는데, 이 컴퓨터의 Frost가 너무 오래되어 그 뒤로 스토리지를 열 수 없습니다. `frost update`를 실행하세요.
 
 ## 설정 도우미가 연결하지 못함
 
@@ -101,7 +109,7 @@ Frost는 그 파일들을 건너뛰고 나머지를 저장했습니다. 흔한 �
 
 `config.toml`에서 백업이 저장되는 곳을 바꿨는데, Frost가 새 위치를 처음 사용할 때 문제를 발견했습니다. 무엇이 문제인지는 메시지 뒷부분에 나옵니다. [백업 옮기기](#moving-backups)를 참고하세요.
 
-## "scheduled job is missing"
+## "scheduled job missing"
 
 예약 작업이 삭제되었거나 꺼졌습니다. `frost config set schedule.enabled true`로 되살리세요.
 

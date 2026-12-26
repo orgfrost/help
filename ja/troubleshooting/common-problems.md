@@ -14,6 +14,10 @@ Frost が `config.toml` を見つけられません。`frost init` を実行し�
 
 別の Frost のプロセスがバックアップを使用中です。たいていはスケジュールされたバックアップです。その場合、Frost は "a scheduled backup is already running" と、それが始まった時刻を表示します。終わるのを待ってから、もう一度試してください。Frost のロックファイルを削除しても、そのプロセスは止まりません。
 
+## "is backing up to this storage" または "snapshots are being deleted from"
+
+ストレージを共有する別のコンピュータが、バックアップか削除の途中です。この 2 つは同時に実行できません。終わってから、もう一度試してください。そのコンピュータの電源が途中で切れた場合は、30 分以内にロックが解けます。
+
 ## "the local encryption key does not match"
 
 ストレージには、別のキーで作られたバックアップがあります。`frost key verify` を実行し、書き留めたフレーズを入力して、どのキーなのかを確かめてください。正しいキーであれば、そのフレーズで `frost key import` を実行します。
@@ -23,6 +27,10 @@ Frost が `config.toml` を見つけられません。`frost init` を実行し�
 "has no Frost repository" のようなメッセージは、Frost が探している場所にバックアップがないことを意味します。エラーには、最後に開いた場所と、そこに戻る方法が表示されます。詳しくは[バックアップの移動](#moving-backups)を参照してください。
 
 アクセスキーがまだ使えるのにバックアップが Permafrost から消えている場合は、そのキーを使って削除された可能性が高いです。すぐに care@getfro.st にメールしてください。ほかの人がキーを持っているかもしれない場合は、[getfro.st/perma/recover](https://getfro.st/perma/recover) で新しいキーを受け取ってください。
+
+## "repository format v3 isn't supported by this Frost"
+
+このストレージを共有する別のコンピュータがスナップショットを削除しました。このコンピュータの Frost は古いため、それ以降ストレージを開けません。`frost update` を実行してください。
 
 ## セットアップが接続できない
 
@@ -101,7 +109,7 @@ Frost はそれらのファイルをスキップし、残りを保存しまし�
 
 `config.toml` でバックアップの保存先を変えたところ、Frost が新しい場所を最初に使ったときに問題が見つかりました。内容はメッセージの続きに書かれています。詳しくは[バックアップの移動](#moving-backups)を参照してください。
 
-## "scheduled job is missing"
+## "scheduled job missing"
 
 スケジュールジョブが削除されたか、オフになっています。`frost config set schedule.enabled true` で元に戻せます。
 

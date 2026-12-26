@@ -24,6 +24,7 @@ La personne qui gère votre stockage, ou qui peut le lire, voit ce qui suit. C'e
 - Quels objets sont des blocs, des en-têtes d'instantanés ou des index de listes de fichiers.
 - Quand vous sauvegardez et restaurez, et depuis quelle adresse IP.
 - La quantité de données nouvelles envoyée à chaque sauvegarde, qui donne une idée de ce qui a changé. Une sauvegarde sans nouveauté n'enregistre pas d'instantané : les nouveaux instantanés révèlent donc quand quelque chose a changé.
+- Quand vous supprimez des instantanés, et quels objets partent.
 - La taille approximative d'un petit fichier une fois compressé, mais pas sa nature ni son nom. Les gros fichiers sont découpés en blocs de tailles variables, et n'apparaissent donc pas comme un seul objet de leur taille.
 
 Il ne peut pas vérifier si vous possédez un fichier connu donné. Les noms des blocs comme les points de découpage dépendent de votre clé.

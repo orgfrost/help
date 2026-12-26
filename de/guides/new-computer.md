@@ -27,13 +27,23 @@ Um auszuwählen, was du von einer anderen Art Computer wiederherstellst, etwa ei
 
 Nimm `--to` statt `--beside` oder `--overwrite`. `--beside` setzt voraus, dass die ursprünglichen Ordner auf diesem Computer existieren, und `--overwrite` braucht einen Snapshot von derselben Art Computer, also macOS und Linux oder Windows.
 
-> Stell wieder her, bevor dieser Computer sein erstes Backup macht. Danach kann `latest` stattdessen einen Snapshot auswählen, der auf diesem Computer erstellt wurde. Ist das schon passiert, such mit `frost status` die ID deines alten Snapshots heraus und stell diesen wieder her.
+> Stell wieder her, bevor dieser Computer sein erstes Backup macht. Danach bezeichnet `latest` die eigenen Snapshots dieses Computers. Ist das schon passiert, such mit `frost status` den Namen deines alten Computers heraus und füge `--computer <name>` hinzu, oder stell den alten Snapshot über seine ID wieder her.
 
 ## Zwei Computer, ein Speicher
 
 Zwei Computer können mit derselben Wiederherstellungsphrase in denselben Speicher sichern. Ihre Snapshots stehen in einer gemeinsamen Liste, und Daten, die beide haben, werden nur einmal gespeichert.
 
-`latest` bezeichnet dann den neuesten Snapshot von einem der beiden Computer. Im Snapshot-Browser zeigt das Detailfeld, welcher Computer welchen Snapshot erstellt hat. Um die Dateien eines bestimmten Computers wiederherzustellen, wähle seinen Snapshot über die ID aus.
+`latest` und Zeitangaben wie `yesterday` beziehen sich auf Snapshots des Computers, den du gerade benutzt. Um vom anderen wiederherzustellen, füge seinen Namen hinzu:
+
+```sh
+frost restore latest --computer laptop --to ~/Desktop
+```
+
+Ein neuer Computer, der noch kein Backup gemacht hat, verwendet die Snapshots des anderen. Gibt es mehrere andere, bittet Frost dich, einen zu nennen.
+
+`frost status` und der Snapshot-Browser zeigen, welcher Computer welchen Snapshot erstellt hat. Frost unterscheidet Computer am Namen, also gib jedem einen eigenen. Windows und WSL auf demselben PC haben meist denselben Namen.
+
+Jeder der beiden Computer kann jeden Snapshot löschen, also achte vorher auf den Namen des Computers. Aktualisiere Frost vor der ersten Löschung auf beiden. Siehe [Snapshots löschen](#deleting-snapshots).
 
 ## Wenn die Phrase verloren ist
 

@@ -24,6 +24,7 @@ Whoever runs your storage, or can read it, can see the following. That's a cloud
 - Which objects are chunks, snapshot headers or file-list indexes.
 - When you back up and restore, and from which IP address.
 - How much new data each backup uploads, which hints at how much changed. A backup with nothing new saves no snapshot, so new snapshots show when something changed.
+- When you delete snapshots, and which objects go.
 - Roughly how big a small file is after compression, but not what it is or what it's called. Large files are split into chunks of different sizes, so they don't show up as one object of their size.
 
 It can't check whether you have a particular known file. Chunk names and chunk boundaries both depend on your key.

@@ -27,13 +27,23 @@ Pour choisir quoi restaurer depuis un ordinateur d'un autre type, comme un insta
 
 Utilisez `--to` plutôt que `--beside` ou `--overwrite`. `--beside` exige que les dossiers d'origine existent sur cet ordinateur, et `--overwrite` exige un instantané du même type d'ordinateur : macOS et Linux, ou Windows.
 
-> Restaurez avant que cet ordinateur fasse sa première sauvegarde. Ensuite, `latest` peut sélectionner un instantané créé sur cet ordinateur. Si c'est déjà fait, lancez `frost status` pour trouver l'identifiant de votre ancien instantané, et restaurez celui-là.
+> Restaurez avant que cet ordinateur fasse sa première sauvegarde. Ensuite, `latest` désigne les instantanés de cet ordinateur. Si c'est déjà fait, lancez `frost status` pour trouver le nom de votre ancien ordinateur et ajoutez `--computer <name>`, ou restaurez l'ancien instantané par son identifiant.
 
 ## Deux ordinateurs, un seul stockage
 
 Deux ordinateurs peuvent sauvegarder vers le même stockage avec la même phrase de récupération. Leurs instantanés partagent une même liste, et les données que les deux possèdent ne sont stockées qu'une fois.
 
-`latest` désigne alors l'instantané le plus récent des deux ordinateurs confondus. Dans le navigateur d'instantanés, le panneau de détails indique quel ordinateur a pris chaque instantané. Pour restaurer les fichiers d'un ordinateur précis, choisissez son instantané par son identifiant.
+`latest` et les dates comme `yesterday` désignent les instantanés de l'ordinateur que vous utilisez. Pour restaurer depuis l'autre, ajoutez son nom :
+
+```sh
+frost restore latest --computer laptop --to ~/Desktop
+```
+
+Un nouvel ordinateur qui n'a pas encore fait de sauvegarde utilise les instantanés de l'autre. S'il y en a plusieurs, Frost vous demande d'en nommer un.
+
+`frost status` et le navigateur d'instantanés indiquent quel ordinateur a pris chaque instantané. Frost distingue les ordinateurs par leur nom, donc donnez à chacun un nom différent. Windows et WSL sur un même PC portent généralement le même nom.
+
+Chacun des deux ordinateurs peut supprimer n'importe quel instantané, alors vérifiez d'abord le nom de l'ordinateur. Avant la première suppression, mettez Frost à jour sur les deux. Voir [Supprimer des instantanés](#deleting-snapshots).
 
 ## Si vous avez perdu la phrase
 

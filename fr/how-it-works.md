@@ -21,7 +21,7 @@ Si rien n'a changé depuis la dernière sauvegarde, Frost n'enregistre pas de no
 
 Les identifiants d'instantané ressemblent à `maple-absurd-3f1c` : deux mots et quatre caractères. [Restaurer des fichiers](#restoring) explique comment choisir un instantané par son identifiant ou par sa date.
 
-> Frost ne sait pas encore supprimer les anciens instantanés : tous restent dans le stockage. Ne supprimez pas à la main d'objets du dossier de Frost dans votre stockage, et n'ajoutez pas de règle qui les fait expirer. Les instantanés partagent leurs blocs, et retirer un seul objet peut en abîmer beaucoup.
+> Tous les instantanés restent dans le stockage jusqu'à ce que vous les supprimiez ou que vous indiquiez à Frost combien en garder. Voir [Supprimer des instantanés](#deleting-snapshots). Ne supprimez pas à la main d'objets du dossier de Frost dans votre stockage, et n'ajoutez pas de règle qui les fait expirer. Les instantanés partagent leurs blocs, et retirer un seul objet peut en abîmer beaucoup.
 
 ## Votre clé
 
@@ -31,7 +31,7 @@ Quiconque possède la phrase et un accès à votre stockage peut lire vos sauveg
 
 ## Le dépôt
 
-Frost range vos sauvegardes dans un seul dossier de votre stockage, appelé dépôt. Il contient quatre types d'objets :
+Frost range vos sauvegardes dans un seul dossier de votre stockage, appelé dépôt. Il contient ces objets :
 
 | Objet | Contenu |
 | --- | --- |
@@ -39,6 +39,8 @@ Frost range vos sauvegardes dans un seul dossier de votre stockage, appelé dép
 | `chunks/` | Les données et les listes de vos fichiers, chiffrées |
 | `snapshots/` | Un petit en-tête chiffré par instantané : sa date, l'ordinateur et les dossiers concernés |
 | `trees/` | Les blocs qui contiennent la liste de fichiers de chaque instantané |
+| `locks/` | Un petit verrou chiffré pendant une sauvegarde ou une suppression, pour que les ordinateurs qui partagent le stockage ne se gênent pas |
+| `deletions/` | Une petite note chiffrée des instantanés supprimés, que lisent vos autres ordinateurs |
 
 Les noms des objets sont des identifiants d'apparence aléatoire, la personne qui gère votre stockage ne voit donc jamais vos noms de fichiers. [Sécurité et confidentialité](#security) détaille ce que le stockage peut voir.
 
@@ -46,7 +48,7 @@ Sur un serveur auto-hébergé ou un disque local, chaque objet est un fichier po
 
 ## Le cache local
 
-Frost tient à jour, dans un dossier de cache sur votre ordinateur, la liste de ce qu'il a déjà envoyé, pour ne pas avoir à lister tout votre stockage à chaque sauvegarde. Il compare cette liste avec le stockage une fois par semaine, lorsque l'emplacement du stockage change ou après qu'une vérification a trouvé des données manquantes.
+Frost tient à jour, dans un dossier de cache sur votre ordinateur, la liste de ce qu'il a déjà envoyé, pour ne pas avoir à lister tout votre stockage à chaque sauvegarde. Il compare cette liste avec le stockage une fois par semaine, lorsque l'emplacement du stockage change, après qu'une vérification a trouvé des données manquantes ou après qu'un autre ordinateur a supprimé des instantanés.
 
 Le cache est jetable. S'il disparaît, la sauvegarde suivante le reconstruit à partir du stockage et relit vos fichiers. Les restaurations n'en ont pas besoin du tout.
 

@@ -11,7 +11,7 @@ O S3 aceita as gravações condicionais de que o Frost precisa.
 1. Crie um bucket no console da AWS e anote a região dele, como `us-east-1`.
 2. Crie um usuário do IAM para o Frost e uma chave de acesso para ele: IAM > Users > your user > Security credentials > Create access key.
 
-O Frost precisa ler, listar, gravar e apagar objetos no bucket, embora o único objeto que ele apaga seja o pequeno objeto de teste que a configuração cria ao se conectar. Uma política como esta é suficiente. Troque `my-backups` pelo nome do seu bucket:
+O Frost precisa ler, listar, gravar e apagar objetos no bucket. Ele apaga o pequeno objeto de teste que a configuração cria ao se conectar, os próprios bloqueios e os snapshots que você apagar. Uma política como esta é suficiente. Troque `my-backups` pelo nome do seu bucket:
 
 ```json
 {

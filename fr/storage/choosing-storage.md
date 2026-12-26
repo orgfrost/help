@@ -39,7 +39,7 @@ Les informations sur les services S3 ont été vérifiées dans la documentation
 - **Une copie hors de chez vous.** Un disque ou un serveur à la maison peut disparaître dans le même incendie ou le même cambriolage que votre ordinateur. Un serveur situé ailleurs, Permafrost ou un fournisseur cloud, non. Gardez une seconde copie indépendante de tout ce qui est irremplaçable dans un autre lieu.
 - **Le coût d'une restauration.** Certains fournisseurs cloud facturent les téléchargements. Une restauration complète télécharge tout, et chaque vérification par échantillonnage télécharge un petit échantillon.
 - **Les classes de stockage d'archivage.** Frost relit les blocs directement : ne déplacez pas ses objets vers une classe d'archivage qu'il faut décongeler avant de lire.
-- **Suppression et expiration.** Frost ne supprime jamais vos sauvegardes. N'ajoutez pas de règle de cycle de vie ni de tâche de nettoyage qui supprime ou fait expirer des fichiers de son dossier, car les instantanés partagent leurs blocs.
+- **Suppression et expiration.** Frost ne supprime des instantanés que si vous le lui demandez, comme l'explique [Supprimer des instantanés](#deleting-snapshots). N'ajoutez pas de règle de cycle de vie ni de tâche de nettoyage qui supprime ou fait expirer des fichiers de son dossier, car les instantanés partagent leurs blocs.
 - **Un accès limité.** Donnez à Frost une clé d'accès qui n'atteint que son propre bucket, ou un compte sur le serveur qui ne peut rien modifier d'autre d'important pour vous.
 
 ## Changer de stockage plus tard

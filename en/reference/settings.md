@@ -54,7 +54,12 @@ Nothing checks the file before you save it. If it doesn't parse, Frost commands 
 | `schedule.time` | `15:00` | The time backups run, on a 24-hour clock. See [Automatic backups](#scheduling) |
 | `schedule.day` | `sunday` | The day weekly backups run, `sunday` to `saturday` |
 | `schedule.catch_up` | `true` | Back up once your computer is back after missing a backup. `false` skips missed backups |
+| `keep.daily` | `0` | Keep the newest snapshot from each of this many days, and delete the rest after a backup. See [Deleting snapshots](#deleting-snapshots) |
+| `keep.weekly` | `0` | The same for weeks |
+| `keep.monthly` | `0` | The same for months |
 | `verify.sample` | `20` | How many chunks the spot check downloads. `0` turns it off |
+| `notify.failed` | `true` | Show a desktop notification when a scheduled backup fails |
+| `upload.limit` | `0` | The most upload speed to use, in megabits per second. `0` means no limit |
 | `update.auto` | `true` | Install new releases after scheduled backups. `false` only tells you about them |
 | `storage.backend` | | `permafrost`, `s3`, `sftp` for [Self-hosted](#self-hosted) storage, or `local` for a [local drive](#local-drive) |
 | `storage.sftp.host` | | Your server's SSH address, like `me@nas.local`, or a `Host` from your SSH config |

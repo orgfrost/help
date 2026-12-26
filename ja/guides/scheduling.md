@@ -88,9 +88,19 @@ systemd では、lingering が無効だと確認できた場合に、Frost が�
 
 1 MiB を超えたログは、次の実行の前に空になります。前回のバックアップが成功したかどうかは、`frost status` でも確認できます。
 
+## バックアップが失敗したとき
+
+スケジュールされたバックアップが失敗すると、Frost は理由を添えてデスクトップ通知を表示します。失敗が続くあいだは、多くても 1 日 1 回です。Linux では `notify-send` が必要です。通知は、Windows では Windows PowerShell、macOS では Script Editor の名前で表示されます。
+
+通知をオフにするには、次のコマンドを使います。
+
+```sh
+frost config set notify.failed false
+```
+
 ## ジョブがなくなった場合
 
-ジョブが削除されたりオフになったりすると、`frost status` に "scheduled job is missing" (スケジュールジョブが見つかりません) と表示されます。次のコマンドで元に戻せます。
+ジョブが削除されたりオフになったりすると、`frost status` に "scheduled job missing" (スケジュールジョブが見つかりません) と表示されます。次のコマンドで元に戻せます。
 
 ```sh
 frost config set schedule.enabled true

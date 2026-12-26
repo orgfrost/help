@@ -1,6 +1,6 @@
 # Commands
 
-Frost has eight commands. `frost -h` lists them all, with every flag.
+Frost has nine commands. `frost -h` lists them all, with every flag.
 
 ## Global flags
 
@@ -49,19 +49,21 @@ frost restore [snapshot] [paths...] --beside | --to <dir> | --overwrite
 | `--to <dir>` | Restores into a new folder inside this folder |
 | `--overwrite` | Restores over the originals, replacing what's there. Asks first |
 | `-y`, `--yes` | Doesn't ask before overwriting |
+| `--computer <name>` | Uses another computer's snapshots for `latest` and times |
 
 ## frost status
 
 Shows recent snapshots, the schedule and the health of your backups. See [Checking your backups](#checking-backups).
 
 ```sh
-frost status [--verify] [--all]
+frost status [--verify] [--all] [--json]
 ```
 
 | Flag | Does |
 | --- | --- |
 | `--verify` | Runs a fresh check first |
 | `-a`, `--all` | Lists every snapshot, not just the latest 10 |
+| `--json` | Prints the status as JSON, for scripts |
 
 ## frost browse
 
@@ -70,6 +72,19 @@ Opens the snapshot browser. See [The snapshot browser](#snapshot-browser).
 ```sh
 frost browse
 ```
+
+## frost delete
+
+Deletes snapshots, and the data only they use. It shows what goes and asks first. See [Deleting snapshots](#deleting-snapshots).
+
+```sh
+frost delete <snapshots...> [--dry-run] [--yes]
+```
+
+| Flag | Does |
+| --- | --- |
+| `-n`, `--dry-run` | Shows what would be deleted, without deleting anything |
+| `-y`, `--yes` | Doesn't ask before deleting |
 
 ## frost config
 

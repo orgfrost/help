@@ -88,9 +88,19 @@ systemd에서는 lingering이 꺼져 있다고 확인할 수 있을 때 Frost가
 
 1 MiB를 넘는 로그는 다음 실행 전에 비워집니다. 마지막 백업의 성공 여부는 `frost status`에서도 볼 수 있습니다.
 
+## 백업이 실패하면
+
+예약 백업이 실패하면 Frost가 이유와 함께 데스크톱 알림을 표시합니다. 실패가 계속되는 동안에는 하루에 많아야 한 번 표시합니다. Linux에서는 `notify-send`가 필요합니다. 알림은 Windows에서는 Windows PowerShell, macOS에서는 Script Editor의 이름으로 나타납니다.
+
+알림을 끄려면 다음과 같이 하세요.
+
+```sh
+frost config set notify.failed false
+```
+
 ## 작업이 사라졌을 때
 
-작업이 삭제되거나 꺼지면 `frost status`에 "scheduled job is missing"(예약 작업이 없음)이 표시됩니다. 다음 명령어로 되살릴 수 있습니다.
+작업이 삭제되거나 꺼지면 `frost status`에 "scheduled job missing"(예약 작업이 없음)이 표시됩니다. 다음 명령어로 되살릴 수 있습니다.
 
 ```sh
 frost config set schedule.enabled true

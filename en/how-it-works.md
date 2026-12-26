@@ -21,7 +21,7 @@ If nothing changed since the last backup, Frost doesn't save a new snapshot. It 
 
 Snapshot IDs look like `maple-absurd-3f1c`: two words and four more characters. [Restoring files](#restoring) explains how to pick a snapshot by ID or by time.
 
-> Frost can't delete old snapshots yet, so every snapshot stays in storage. Don't delete objects from Frost's folder in your storage by hand, and don't add rules that expire them. Snapshots share chunks, so removing one object can break many snapshots.
+> Every snapshot stays in storage until you delete it or tell Frost how many to keep. See [Deleting snapshots](#deleting-snapshots). Don't delete objects from Frost's folder in your storage by hand, and don't add rules that expire them. Snapshots share chunks, so removing one object can break many snapshots.
 
 ## Your key
 
@@ -31,7 +31,7 @@ Anyone with the phrase and access to your storage can read your backups. Without
 
 ## The repository
 
-Frost keeps your backups in one folder in your storage, called the repository. It holds four kinds of object:
+Frost keeps your backups in one folder in your storage, called the repository. It holds these objects:
 
 | Object | Holds |
 | --- | --- |
@@ -39,6 +39,8 @@ Frost keeps your backups in one folder in your storage, called the repository. I
 | `chunks/` | Your file data and file lists, encrypted |
 | `snapshots/` | A small encrypted header for each snapshot: when it was taken, on which computer and of which folders |
 | `trees/` | Which chunks hold each snapshot's file list |
+| `locks/` | A small encrypted lock while a backup or deletion runs, so computers that share the storage don't get in each other's way |
+| `deletions/` | A small encrypted record of which snapshots were deleted, which your other computers read |
 
 Object names are random-looking IDs, so whoever runs your storage never sees your file names. [Security and privacy](#security) lists what the storage can see.
 
@@ -46,7 +48,7 @@ On a self-hosted server or a local drive, each object is a file with that name i
 
 ## The local cache
 
-Frost keeps a record of what it has uploaded in a cache folder on your computer, so a backup doesn't have to list everything in your storage each time. It checks that record against your storage once a week, when the storage location changes or after a check finds missing data.
+Frost keeps a record of what it has uploaded in a cache folder on your computer, so a backup doesn't have to list everything in your storage each time. It checks that record against your storage once a week, when the storage location changes, after a check finds missing data or after another computer deletes snapshots.
 
 The cache is disposable. If it's lost, the next backup rebuilds it from your storage and reads your files again. Restores don't need it at all.
 

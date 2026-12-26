@@ -44,7 +44,7 @@ Avec les sauvegardes automatiques activées, vous aurez rarement besoin de lance
 frost backup --dry-run
 ```
 
-Une simulation liste chaque fichier contenant des données nouvelles à envoyer, ainsi que le total, sans rien envoyer ni enregistrer d'instantané. `-n` est la forme courte de `--dry-run`.
+Une simulation liste chaque fichier contenant des données nouvelles à envoyer, ainsi que le total, sans rien envoyer ni enregistrer d'instantané. Si vous avez choisi combien d'instantanés garder, elle liste aussi ceux que la prochaine sauvegarde supprimerait. `-n` est la forme courte de `--dry-run`.
 
 ## Options
 
@@ -92,6 +92,16 @@ Après une sauvegarde qui enregistre un instantané, Frost télécharge quelques
 ## Sauvegardes interrompues
 
 Si une sauvegarde s'arrête en cours de route, à cause d'une connexion perdue, d'un portable refermé ou de `Ctrl+C`, rien de ce qui a déjà été envoyé n'est perdu. Frost note les blocs au fur et à mesure de l'envoi, et la sauvegarde suivante les saute.
+
+## Vitesse d'envoi
+
+Frost envoie aussi vite que votre connexion le permet. Pour laisser de la place au reste, fixez une limite en mégabits par seconde :
+
+```sh
+frost config set upload.limit 20
+```
+
+`0` retire la limite. Elle ne s'applique pas à un disque local.
 
 ## Près d'une sauvegarde planifiée
 

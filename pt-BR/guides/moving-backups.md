@@ -12,7 +12,7 @@ O Permafrost não tem uma pasta para mover, então seus backups não podem entra
 
 ## Mover o repositório
 
-O repositório é a pasta do seu armazenamento que contém `frost.repo`, `chunks/`, `snapshots/` e `trees/`. Mova ou copie os quatro, com todos os objetos de dentro, e mantenha os nomes exatamente como estão. Mover só o `frost.repo` não move seus backups.
+O repositório é a pasta do seu armazenamento que contém `frost.repo`, `chunks/`, `snapshots/` e `trees/`, além de `deletions/` se você já apagou snapshots. Mova ou copie tudo, com todos os objetos de dentro, e mantenha os nomes exatamente como estão. Faça isso quando nenhum backup ou exclusão estiver em andamento. Mover só o `frost.repo` não move seus backups.
 
 Um servidor próprio, um disco local e um armazenamento S3 guardam os mesmos arquivos, então você pode copiar um repositório entre eles com rsync, rclone ou um gerenciador de arquivos. Por exemplo, este comando copia os backups de um disco para um servidor:
 

@@ -11,7 +11,7 @@ S3 supports the conditional writes Frost needs.
 1. Create a bucket in the AWS console, and note its region, like `us-east-1`.
 2. Create an IAM user for Frost and an access key for it: IAM > Users > your user > Security credentials > Create access key.
 
-Frost needs to read, list, write and delete objects in the bucket, although the only object it deletes is the small test object setup creates when it connects. A policy like this one is enough. Replace `my-backups` with your bucket's name:
+Frost needs to read, list, write and delete objects in the bucket. It deletes the small test object setup creates, its own locks and any snapshots you delete. A policy like this one is enough. Replace `my-backups` with your bucket's name:
 
 ```json
 {

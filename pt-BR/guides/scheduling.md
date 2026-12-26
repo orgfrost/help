@@ -88,9 +88,19 @@ Com o systemd, o Frost tenta ligar o lingering para o seu usuário (`loginctl en
 
 Um log com mais de 1 MiB é esvaziado antes da próxima execução. O `frost status` também mostra se o último backup funcionou.
 
+## Quando um backup falha
+
+Se um backup agendado falhar, o Frost mostra uma notificação na área de trabalho com o motivo. Enquanto os backups continuarem falhando, ele mostra no máximo uma por dia. No Linux, isso precisa do `notify-send`. No Windows, a notificação aparece em nome do Windows PowerShell e, no macOS, em nome do Script Editor.
+
+Para desligar as notificações:
+
+```sh
+frost config set notify.failed false
+```
+
 ## Se a tarefa sumir
 
-Se a tarefa for apagada ou desligada, o `frost status` mostra "scheduled job is missing" (a tarefa agendada está faltando). Recrie a tarefa com:
+Se a tarefa for apagada ou desligada, o `frost status` mostra "scheduled job missing" (a tarefa agendada está faltando). Recrie a tarefa com:
 
 ```sh
 frost config set schedule.enabled true

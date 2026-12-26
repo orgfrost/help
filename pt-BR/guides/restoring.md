@@ -28,7 +28,7 @@ O `frost restore` sem mais nada abre o navegador de snapshots.
 
 | Você digita | Você recebe |
 | --- | --- |
-| `latest` | O snapshot mais recente |
+| `latest` | O snapshot mais recente deste computador |
 | `maple-absurd-3f1c`, ou só `maple` | O snapshot com esse ID, ou o único cujo ID começa com o que você digitou |
 | `3 days ago`, `12h`, `2w`, `1 month ago` | O snapshot mais recente naquele momento ou antes |
 | `yesterday`, `today` | O snapshot mais recente até o fim daquele dia |
@@ -37,6 +37,8 @@ O `frost restore` sem mais nada abre o navegador de snapshots.
 As datas relativas são escritas em inglês e aceitam minutos (`m`), horas (`h`), dias (`d`), semanas (`w`), meses (`mo`) e anos (`y`), ou as palavras por extenso. Coloque entre aspas o que tiver espaços, como `"3 days ago"`.
 
 O `frost status` lista seus snapshots e os IDs deles. Se o que você digitou corresponder a mais de um ID, o Frost pede que você digite mais caracteres.
+
+`latest` e as datas se referem aos snapshots deste computador. Se outros computadores fazem backup no mesmo armazenamento, adicione `--computer <name>` para usar os de um deles. Um ID funciona para o snapshot de qualquer computador.
 
 ## Para onde vão os arquivos
 

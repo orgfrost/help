@@ -39,7 +39,7 @@ Los datos de los servicios S3 se comprobaron con la documentación y el código 
 - **Una copia fuera de casa.** Un disco o un servidor en casa puede perderse en el mismo incendio o robo que tu equipo. Un servidor en otro lugar, Permafrost o un proveedor en la nube, no. Guarda una segunda copia independiente de todo lo irreemplazable en otro sitio.
 - **Lo que cuesta restaurar.** Algunos proveedores en la nube cobran por las descargas. Una restauración completa lo descarga todo, y cada comprobación aleatoria descarga una pequeña muestra.
 - **Clases de almacenamiento de archivo.** Frost lee los fragmentos directamente, así que no muevas sus objetos a una clase de archivo que haya que descongelar antes de leer.
-- **Borrado y caducidad.** Frost nunca borra tus copias. No añadas reglas de ciclo de vida ni tareas de limpieza que borren o hagan caducar archivos de su carpeta, porque las instantáneas comparten fragmentos.
+- **Borrado y caducidad.** Frost solo borra instantáneas cuando se lo pides, como explica [Borrar instantáneas](#deleting-snapshots). No añadas reglas de ciclo de vida ni tareas de limpieza que borren o hagan caducar archivos de su carpeta, porque las instantáneas comparten fragmentos.
 - **Acceso limitado.** Dale a Frost una clave de acceso que solo llegue a su propio bucket, o una cuenta en el servidor que no pueda cambiar nada más que te importe.
 
 ## Cambiar de almacenamiento más adelante

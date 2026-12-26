@@ -27,13 +27,23 @@ To pick what to restore from a different kind of computer, like a Mac snapshot o
 
 Use `--to` rather than `--beside` or `--overwrite`. `--beside` needs the original folders to exist on this computer, and `--overwrite` needs a snapshot from the same kind of computer, macOS and Linux or Windows.
 
-> Restore before this computer runs its first backup. Afterwards, `latest` may select a snapshot made on this computer instead. If that's already happened, run `frost status` to find your old snapshot's ID, and restore that instead.
+> Restore before this computer runs its first backup. Afterwards, `latest` means this computer's own snapshots. If that's already happened, run `frost status` to find your old computer's name and add `--computer <name>`, or restore the old snapshot by its ID.
 
 ## Two computers, one storage
 
 Two computers can back up to the same storage with the same recovery phrase. Their snapshots share one list, and data both computers have is stored once.
 
-`latest` then means the newest snapshot from either computer. In the snapshot browser, the details panel shows which computer took each snapshot. To restore one computer's files, pick its snapshot by ID.
+`latest` and times like `yesterday` mean snapshots from the computer you're using. To restore from the other one, add its name:
+
+```sh
+frost restore latest --computer laptop --to ~/Desktop
+```
+
+A new computer that hasn't backed up yet uses the other computer's snapshots. If there are several others, Frost asks you to name one.
+
+`frost status` and the snapshot browser show which computer took each snapshot. Frost tells computers apart by name, so give each one its own. Windows and WSL on the same PC usually share a name.
+
+Either computer can delete any snapshot, so check the computer's name first. Before the first deletion, update Frost on both. See [Deleting snapshots](#deleting-snapshots).
 
 ## If you've lost the phrase
 

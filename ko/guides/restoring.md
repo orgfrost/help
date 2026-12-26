@@ -28,7 +28,7 @@ frost restore maple-absurd-3f1c --overwrite
 
 | 입력 | 선택되는 스냅샷 |
 | --- | --- |
-| `latest` | 가장 최근 스냅샷 |
+| `latest` | 이 컴퓨터의 가장 최근 스냅샷 |
 | `maple-absurd-3f1c` 또는 `maple`만 | 그 ID의 스냅샷, 또는 ID가 입력한 내용으로 시작하는 유일한 스냅샷 |
 | `3 days ago`, `12h`, `2w`, `1 month ago` | 그 시점이나 그 이전의 가장 최근 스냅샷 |
 | `yesterday`, `today` | 그날이 끝날 때까지의 가장 최근 스냅샷 |
@@ -37,6 +37,8 @@ frost restore maple-absurd-3f1c --overwrite
 상대적인 시간은 영어로 씁니다. 분(`m`), 시간(`h`), 일(`d`), 주(`w`), 개월(`mo`), 년(`y`)을 쓸 수 있고, 단어를 그대로 써도 됩니다. `"3 days ago"`처럼 공백이 있는 값은 따옴표로 감싸세요.
 
 `frost status`로 스냅샷과 ID 목록을 볼 수 있습니다. 입력한 내용이 여러 ID와 일치하면 Frost가 더 길게 입력하라고 요청합니다.
+
+`latest`와 시간은 이 컴퓨터의 스냅샷을 가리킵니다. 다른 컴퓨터도 같은 스토리지에 백업한다면 `--computer <name>`을 붙여 그중 한 대의 스냅샷을 쓸 수 있습니다. ID는 어느 컴퓨터의 스냅샷이든 지정할 수 있습니다.
 
 ## 복원 위치
 

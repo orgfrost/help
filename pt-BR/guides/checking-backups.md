@@ -35,17 +35,26 @@ A primeira linha mostra a versão do Frost, o seu armazenamento e a impressão d
 | next backup | Quando é o próximo backup automático, ou que os backups automáticos estão desligados |
 | health | O resultado da última verificação por amostragem |
 | updates | Se as atualizações são automáticas e se saiu uma versão nova |
-| protected | Os arquivos e o tamanho do snapshot mais recente, e quantos snapshots você tem |
+| protected | Os arquivos e o tamanho do snapshot mais recente, e quantos snapshots você tem. Quando vários computadores compartilham o armazenamento, considera só este |
+| keeping | Quantos snapshots diários, semanais e mensais o Frost mantém, se você [configurou isso](#deleting-snapshots) |
 | storage | Quanto do seu armazenamento está em uso: uma conta do Permafrost em relação ao limite dela, ou o disco de um servidor próprio ou de um disco local. Um aviso, como o de armazenamento quase cheio, aparece primeiro quando existe |
 | missing | Snapshots que este computador conhecia e que não estão mais no armazenamento |
 
-A lista mostra seus 10 snapshots mais recentes. A coluna `new` indica quantos dados novos cada um acrescentou. Para ver todos:
+A lista mostra seus 10 snapshots mais recentes. A coluna `new` indica quantos dados novos cada um acrescentou. Quando vários computadores compartilham o armazenamento, a coluna `computer` mostra qual deles tirou cada snapshot. Para ver todos:
 
 ```sh
 frost status --all
 ```
 
 Uma linha `scheduled` aparece quando o último backup agendado falhou antes de chegar aos seus backups, com o motivo.
+
+Para scripts e ferramentas de monitoramento, este comando mostra as mesmas informações em JSON, com todos os snapshots:
+
+```sh
+frost status --json
+```
+
+A [referência da CLI](https://github.com/orgfrost/frost/blob/main/docs/CLI.md#json-output) lista os campos.
 
 ## A verificação por amostragem
 
@@ -78,6 +87,6 @@ Dados que não estão mais no seu computador não podem ser enviados de novo, e 
 
 ## Snapshots desaparecidos
 
-Se snapshots que este computador conhecia sumirem do armazenamento, o `frost status` avisa uma vez. Se você moveu seus backups, aponte o Frost para o novo local. Veja [Mover seus backups](#moving-backups). Caso contrário, eles foram apagados do seu armazenamento.
+Se snapshots que este computador conhecia sumirem do armazenamento, o `frost status` avisa uma vez. Os que foram apagados com o Frost, em qualquer computador, não contam. Se você moveu seus backups, aponte o Frost para o novo local. Veja [Mover seus backups](#moving-backups). Caso contrário, algo que não é o Frost apagou os snapshots do seu armazenamento.
 
 > Uma verificação por amostragem testa só uma parte dos seus backups. Ela encontra problemas cedo, mas não prova que todo snapshot vai ser restaurado. Para os arquivos que você não pode perder, mantenha também um segundo backup independente.

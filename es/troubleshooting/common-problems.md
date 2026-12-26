@@ -14,6 +14,10 @@ Falta el archivo de la clave. Si este equipo ya tiene el almacenamiento configur
 
 Otro proceso de Frost está usando tus copias, normalmente una copia programada. En ese caso, Frost dice "a scheduled backup is already running" y cuándo empezó. Espera a que termine y vuelve a intentarlo. Borrar el archivo de bloqueo de Frost no detiene el otro proceso.
 
+## "is backing up to this storage" o "snapshots are being deleted from"
+
+Otro equipo que comparte tu almacenamiento está haciendo una copia o borrando instantáneas, y las dos cosas no pueden coincidir. Vuelve a intentarlo cuando termine. Si ese equipo se apagó a medias, su bloqueo termina en 30 minutos como mucho.
+
 ## "the local encryption key does not match"
 
 Tu almacenamiento tiene copias hechas con otra clave. Ejecuta `frost key verify` y escribe la frase que apuntaste para ver de qué clave se trata. Si es la correcta, ejecuta `frost key import` con ella.
@@ -23,6 +27,10 @@ Tu almacenamiento tiene copias hechas con otra clave. Ejecuta `frost key verify`
 Mensajes como "has no Frost repository" significan que tus copias no están donde Frost las busca. El error indica dónde se abrieron por última vez y cómo volver a ellas. Consulta [Mover tus copias de seguridad](#moving-backups).
 
 Si tus copias han desaparecido de Permafrost y tu clave de acceso sigue funcionando, lo más probable es que se borraran con esa clave. Escribe enseguida a care@getfro.st. Si otra persona podría tener tu clave, consigue una nueva en [getfro.st/perma/recover](https://getfro.st/perma/recover).
+
+## "repository format v3 isn't supported by this Frost"
+
+Otro equipo que comparte este almacenamiento ha borrado instantáneas, y el Frost de este equipo es demasiado antiguo para abrirlo desde entonces. Ejecuta `frost update`.
 
 ## El asistente no puede conectarse
 
@@ -101,7 +109,7 @@ Editaste `config.toml` y Frost no pudo actualizar la tarea programada para que c
 
 Cambiaste en `config.toml` dónde se guardan las copias, y Frost encontró un problema con la nueva ubicación la primera vez que la usó. El resto del mensaje dice cuál. Consulta [Mover tus copias de seguridad](#moving-backups).
 
-## "scheduled job is missing"
+## "scheduled job missing"
 
 La tarea programada se borró o se desactivó. Recupérala con `frost config set schedule.enabled true`.
 

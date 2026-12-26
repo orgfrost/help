@@ -39,9 +39,9 @@ Permafrost의 오류 메시지에는 이유가 담겨 있습니다. 백업에 �
 | --- | --- |
 | the Permafrost access key was rejected | 키가 잘못되었거나, 더 새 키로 바뀌었거나, 계정이 닫혔습니다. 어느 경우인지는 메시지에 나옵니다. 가장 최근 키를 쓰거나 새 키를 받으세요 |
 | uploads are paused | Permafrost가 지금은 새 백업을 받지 않습니다. 복원은 계속 됩니다. 이유, 기한, 할 일은 메시지에 나옵니다 |
-| your Permafrost storage is full | 이번 업로드가 들어갈 자리가 없습니다. 저장한 양과 할 일은 메시지에 나옵니다 |
+| your Permafrost storage is full | 이번 업로드가 들어갈 자리가 없습니다. 저장한 양과 할 일은 메시지에 나옵니다. 필요 없는 스냅샷을 삭제해도 자리가 생깁니다. 자세한 내용은 [스냅샷 삭제](#deleting-snapshots)를 참고하세요 |
 
-설정 도우미에서는 앞의 두 가지가 "Permafrost didn't accept that access key"와 "Permafrost won't store backups with that access key"로 표시되고, 그 뒤에 같은 이유가 붙습니다.
+설정 도우미에서는 앞의 두 가지가 "Permafrost rejected the access key"와 "Permafrost won't store backups with that access key"로 표시되고, 그 뒤에 같은 이유가 붙습니다.
 
 ## 호환 서버
 

@@ -35,17 +35,26 @@ La primera línea muestra la versión de Frost, tu almacenamiento y la huella de
 | next backup | Cuándo toca la siguiente copia automática, o que las copias automáticas están desactivadas |
 | health | El resultado de la última comprobación aleatoria |
 | updates | Si las actualizaciones son automáticas, y si ha salido una versión nueva |
-| protected | Los archivos y el tamaño de la instantánea más reciente, y cuántas instantáneas tienes |
+| protected | Los archivos y el tamaño de la instantánea más reciente, y cuántas instantáneas tienes. Cuando varios equipos comparten el almacenamiento, solo cuenta las de este |
+| keeping | Cuántas instantáneas diarias, semanales y mensuales conserva Frost, si lo has [configurado](#deleting-snapshots) |
 | storage | Cuánto de tu almacenamiento está en uso: una cuenta de Permafrost frente a su límite, o el disco de un servidor propio o de un disco local. Si hay un aviso, como que el almacenamiento está casi lleno, aparece primero |
 | missing | Instantáneas que este equipo conocía y que ya no están en el almacenamiento |
 
-La lista muestra tus 10 instantáneas más recientes. La columna `new` indica cuántos datos nuevos añadió cada una. Para verlas todas:
+La lista muestra tus 10 instantáneas más recientes. La columna `new` indica cuántos datos nuevos añadió cada una. Cuando varios equipos comparten el almacenamiento, la columna `computer` muestra cuál tomó cada instantánea. Para verlas todas:
 
 ```sh
 frost status --all
 ```
 
 Aparece una fila `scheduled` cuando la última copia programada falló antes de llegar a tus copias, con el motivo.
+
+Para scripts y herramientas de supervisión, este comando muestra la misma información en JSON, con todas las instantáneas:
+
+```sh
+frost status --json
+```
+
+La [referencia de la CLI](https://github.com/orgfrost/frost/blob/main/docs/CLI.md#json-output) enumera sus campos.
 
 ## La comprobación aleatoria
 
@@ -78,6 +87,6 @@ Los datos que ya no están en tu equipo no se pueden volver a subir, y las insta
 
 ## Instantáneas desaparecidas
 
-Si desaparecen del almacenamiento instantáneas que este equipo conocía, `frost status` lo indica una vez. Si moviste tus copias, apunta Frost a su nueva ubicación. Consulta [Mover tus copias de seguridad](#moving-backups). Si no, es que se borraron de tu almacenamiento.
+Si desaparecen del almacenamiento instantáneas que este equipo conocía, `frost status` lo indica una vez. Las que se borran con Frost, desde cualquier equipo, no cuentan. Si moviste tus copias, apunta Frost a su nueva ubicación. Consulta [Mover tus copias de seguridad](#moving-backups). Si no, algo ajeno a Frost las borró de tu almacenamiento.
 
 > Una comprobación aleatoria toma una muestra de tus copias. Detecta los problemas pronto, pero no puede demostrar que todas las instantáneas se vayan a restaurar bien. Para los archivos que no te puedes permitir perder, guarda también una segunda copia independiente.

@@ -22,6 +22,7 @@
                 { "id": "scheduling", "title": "Backups automáticos", "path": "pt-BR/guides/scheduling.md" },
                 { "id": "excluding-files", "title": "Excluir arquivos", "path": "pt-BR/guides/excluding-files.md" },
                 { "id": "checking-backups", "title": "Verificar seus backups", "path": "pt-BR/guides/checking-backups.md" },
+                { "id": "deleting-snapshots", "title": "Apagar snapshots", "path": "pt-BR/guides/deleting-snapshots.md" },
                 { "id": "new-computer", "title": "Recuperar em um computador novo", "path": "pt-BR/guides/new-computer.md" },
                 { "id": "moving-backups", "title": "Mover seus backups", "path": "pt-BR/guides/moving-backups.md" }
             ]

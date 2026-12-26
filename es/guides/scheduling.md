@@ -88,9 +88,19 @@ Con systemd, Frost intenta activar lingering para tu usuario (`loginctl enable-l
 
 Un registro de más de 1 MiB se vacía antes de la siguiente ejecución. `frost status` también muestra si la última copia funcionó.
 
+## Cuando falla una copia
+
+Si falla una copia programada, Frost muestra una notificación de escritorio con el motivo. Mientras las copias sigan fallando, muestra como mucho una al día. En Linux hace falta `notify-send`. En Windows aparece a nombre de Windows PowerShell, y en macOS a nombre de Script Editor.
+
+Para desactivar las notificaciones:
+
+```sh
+frost config set notify.failed false
+```
+
 ## Si la tarea desaparece
 
-Si la tarea se borra o se desactiva, `frost status` muestra "scheduled job is missing" (falta la tarea programada). Recupérala con:
+Si la tarea se borra o se desactiva, `frost status` muestra "scheduled job missing" (falta la tarea programada). Recupérala con:
 
 ```sh
 frost config set schedule.enabled true

@@ -39,9 +39,9 @@ Permafrost 的错误信息会说明原因。需要访问备份的命令会带着
 | --- | --- |
 | the Permafrost access key was rejected | 密钥不对、已被更新的密钥替换，或者账户已关闭。错误信息会说明是哪一种。请使用你最新的密钥，或者获取一个新密钥 |
 | uploads are paused | Permafrost 暂时不接受新的备份，恢复照常可用。错误信息会说明原因、持续到什么时候以及该怎么做 |
-| your Permafrost storage is full | 这次上传放不下。错误信息会说明你存了多少以及该怎么做 |
+| your Permafrost storage is full | 这次上传放不下。错误信息会说明你存了多少以及该怎么做。删掉不需要的快照也能腾出空间，参见[删除快照](#deleting-snapshots) |
 
-在设置程序中，前两条会显示为 "Permafrost didn't accept that access key" 和 "Permafrost won't store backups with that access key"，后面跟着同样的原因。
+在设置程序中，前两条会显示为 "Permafrost rejected the access key" 和 "Permafrost won't store backups with that access key"，后面跟着同样的原因。
 
 ## 兼容的服务器
 

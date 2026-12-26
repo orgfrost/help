@@ -12,7 +12,7 @@ Permafrost hat keinen Ordner, den du verschieben könntest. Deshalb können Back
 
 ## Das Repository verschieben
 
-Das Repository ist der Ordner in deinem Speicher, der `frost.repo`, `chunks/`, `snapshots/` und `trees/` enthält. Verschieb oder kopiere alle vier mit jedem Objekt darin und lass ihre Namen genau so, wie sie sind. Nur `frost.repo` zu verschieben verschiebt deine Backups nicht.
+Das Repository ist der Ordner in deinem Speicher, der `frost.repo`, `chunks/`, `snapshots/` und `trees/` enthält, und auch `deletions/`, wenn du schon Snapshots gelöscht hast. Verschieb oder kopiere alles mit jedem Objekt darin und lass die Namen genau so, wie sie sind. Mach das, wenn gerade kein Backup und keine Löschung läuft. Nur `frost.repo` zu verschieben verschiebt deine Backups nicht.
 
 Ein eigener Server, ein lokales Laufwerk und S3-Speicher enthalten alle dieselben Dateien, du kannst ein Repository also mit rsync, rclone oder einem Dateimanager zwischen ihnen kopieren. Dieser Befehl kopiert zum Beispiel Backups von einem Laufwerk auf einen Server:
 

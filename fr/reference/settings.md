@@ -54,7 +54,12 @@ Rien ne vérifie le fichier avant que vous l'enregistriez. S'il ne peut pas êtr
 | `schedule.time` | `15:00` | L'heure des sauvegardes, au format 24 heures. Voir [Sauvegardes automatiques](#scheduling) |
 | `schedule.day` | `sunday` | Le jour des sauvegardes hebdomadaires, de `sunday` à `saturday` |
 | `schedule.catch_up` | `true` | Sauvegarde au retour de l'ordinateur après une sauvegarde manquée. `false` saute les sauvegardes manquées |
+| `keep.daily` | `0` | Garde l'instantané le plus récent de chacun de ces derniers jours et supprime les autres après une sauvegarde. Voir [Supprimer des instantanés](#deleting-snapshots) |
+| `keep.weekly` | `0` | La même chose, par semaines |
+| `keep.monthly` | `0` | La même chose, par mois |
 | `verify.sample` | `20` | Le nombre de blocs téléchargés par la vérification par échantillonnage. `0` la désactive |
+| `notify.failed` | `true` | Affiche une notification sur le bureau quand une sauvegarde planifiée échoue |
+| `upload.limit` | `0` | La vitesse d'envoi maximale, en mégabits par seconde. `0` signifie aucune limite |
 | `update.auto` | `true` | Installer les nouvelles versions après les sauvegardes planifiées. `false` vous en informe seulement |
 | `storage.backend` | | `permafrost`, `s3`, `sftp` pour [Serveur auto-hébergé](#self-hosted), ou `local` pour un [disque local](#local-drive) |
 | `storage.sftp.host` | | L'adresse SSH de votre serveur, comme `me@nas.local`, ou un `Host` de votre configuration SSH |

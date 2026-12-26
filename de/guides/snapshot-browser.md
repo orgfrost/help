@@ -35,10 +35,13 @@ Die Snapshots stehen nach Datum gruppiert, die neuesten zuerst. In einem breiten
 | Taste | Wirkung |
 | --- | --- |
 | `[enter]` | Die Dateien des Snapshots öffnen |
-| `[d]` | Mit dem vorherigen Snapshot vergleichen |
+| `[d]` | Mit dem vorherigen Snapshot desselben Computers vergleichen |
 | `[m]` | Den Snapshot markieren. Dann `[d]` auf einem anderen Snapshot drücken, um die beiden zu vergleichen |
+| `[x]` | Den Snapshot löschen. Frost zeigt, wie viel Platz das freigibt, und `[y]` bestätigt |
 
 Ein Vergleich listet auf, was zwischen den beiden Snapshots hinzugekommen, entfernt oder geändert worden ist.
+
+Löschen lässt sich nicht rückgängig machen. [Snapshots löschen](#deleting-snapshots) erklärt, was verschwindet und was bleibt.
 
 ## Dateien
 
@@ -52,6 +55,9 @@ Du siehst deine Ordner und Dateien genau so, wie sie in diesem Snapshot waren.
 | `[a]` | Alles in diesem Ordner auswählen oder abwählen |
 | `[c]` | Die Auswahl leeren |
 | `[r]` | Die Auswahl wiederherstellen, oder den markierten Eintrag, wenn nichts ausgewählt ist |
+| `[/]` | Eine Datei oder einen Ordner nach Namen suchen |
+
+Tipp nach `[/]` einen Teil des Namens ein. Groß- und Kleinschreibung spielt keine Rolle. Mit einem `/` durchsuchst du den ganzen Pfad, zum Beispiel mit `taxes/2025`. Beweg dich mit `[↑]` und `[↓]` durch die Treffer und drück `[enter]`, um einen davon in seinem Ordner zu öffnen.
 
 ## Wiederherstellen
 

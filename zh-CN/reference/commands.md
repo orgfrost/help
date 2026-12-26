@@ -1,6 +1,6 @@
 # 命令
 
-Frost 有八个命令。`frost -h` 会列出所有命令以及每个参数。
+Frost 有九个命令。`frost -h` 会列出所有命令以及每个参数。
 
 ## 全局参数
 
@@ -49,19 +49,21 @@ frost restore [snapshot] [paths...] --beside | --to <dir> | --overwrite
 | `--to <dir>` | 恢复到这个文件夹中的新文件夹里 |
 | `--overwrite` | 覆盖原文件，替换那里现有的内容。会先询问 |
 | `-y`, `--yes` | 覆盖前不再询问 |
+| `--computer <name>` | 让 `latest` 和时间使用另一台电脑的快照 |
 
 ## frost status
 
 显示最近的快照、备份计划以及备份的健康状况。参见[检查备份](#checking-backups)。
 
 ```sh
-frost status [--verify] [--all]
+frost status [--verify] [--all] [--json]
 ```
 
 | 参数 | 作用 |
 | --- | --- |
 | `--verify` | 先重新运行一次检查 |
 | `-a`, `--all` | 列出所有快照，而不只是最新的 10 个 |
+| `--json` | 以 JSON 格式输出状态，供脚本使用 |
 
 ## frost browse
 
@@ -70,6 +72,19 @@ frost status [--verify] [--all]
 ```sh
 frost browse
 ```
+
+## frost delete
+
+删除快照，以及只有它们使用的数据。它会先显示要删除的内容并询问。参见[删除快照](#deleting-snapshots)。
+
+```sh
+frost delete <snapshots...> [--dry-run] [--yes]
+```
+
+| 参数 | 作用 |
+| --- | --- |
+| `-n`, `--dry-run` | 显示将会删除什么，但不实际删除 |
+| `-y`, `--yes` | 删除前不再询问 |
 
 ## frost config
 

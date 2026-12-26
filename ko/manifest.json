@@ -22,6 +22,7 @@
                 { "id": "scheduling", "title": "자동 백업", "path": "ko/guides/scheduling.md" },
                 { "id": "excluding-files", "title": "파일 제외", "path": "ko/guides/excluding-files.md" },
                 { "id": "checking-backups", "title": "백업 확인", "path": "ko/guides/checking-backups.md" },
+                { "id": "deleting-snapshots", "title": "스냅샷 삭제", "path": "ko/guides/deleting-snapshots.md" },
                 { "id": "new-computer", "title": "새 컴퓨터에서 복구", "path": "ko/guides/new-computer.md" },
                 { "id": "moving-backups", "title": "백업 옮기기", "path": "ko/guides/moving-backups.md" }
             ]

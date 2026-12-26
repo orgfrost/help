@@ -39,7 +39,7 @@ Die S3-Angaben wurden im Oktober 2026 anhand der Dokumentation und des Quellcode
 - **Eine Kopie außer Haus.** Ein Laufwerk oder Server zu Hause kann beim selben Brand oder Einbruch verloren gehen wie dein Computer. Ein Server an einem anderen Ort, Permafrost oder ein Cloud-Anbieter nicht. Bewahre von allem Unersetzlichen eine zweite, unabhängige Kopie an einem anderen Ort auf.
 - **Kosten einer Wiederherstellung.** Manche Cloud-Anbieter berechnen Downloads. Eine vollständige Wiederherstellung lädt alles herunter, und jede Stichprobenprüfung lädt eine kleine Stichprobe.
 - **Archiv-Speicherklassen.** Frost liest Blöcke direkt zurück. Verschieb seine Objekte also nicht in eine Archivklasse, die vor dem Lesen erst aufgetaut werden muss.
-- **Löschen und Ablaufen.** Frost löscht deine Backups nie. Richte keine Lebenszyklusregeln oder Aufräumjobs ein, die Dateien in seinem Ordner löschen oder ablaufen lassen, denn Snapshots teilen sich Blöcke.
+- **Löschen und Ablaufen.** Frost löscht Snapshots nur, wenn du es verlangst, wie [Snapshots löschen](#deleting-snapshots) erklärt. Richte keine Lebenszyklusregeln oder Aufräumjobs ein, die Dateien in seinem Ordner löschen oder ablaufen lassen, denn Snapshots teilen sich Blöcke.
 - **Eingeschränkter Zugriff.** Gib Frost einen Zugriffsschlüssel, der nur seinen eigenen Bucket erreicht, oder ein Serverkonto, das sonst nichts ändern kann, was dir wichtig ist.
 
 ## Später den Speicher wechseln

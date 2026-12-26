@@ -1,6 +1,6 @@
 # 명령어
 
-Frost에는 명령어가 8개 있습니다. `frost -h`로 모든 명령어와 옵션을 볼 수 있습니다.
+Frost에는 명령어가 9개 있습니다. `frost -h`로 모든 명령어와 옵션을 볼 수 있습니다.
 
 ## 공통 옵션
 
@@ -49,19 +49,21 @@ frost restore [snapshot] [paths...] --beside | --to <dir> | --overwrite
 | `--to <dir>` | 지정한 폴더 안의 새 폴더에 복원합니다 |
 | `--overwrite` | 원본 위에 복원해 그곳에 있는 것을 대체합니다. 먼저 확인합니다 |
 | `-y`, `--yes` | 덮어쓰기 전에 확인하지 않습니다 |
+| `--computer <name>` | `latest`와 시간에 다른 컴퓨터의 스냅샷을 사용합니다 |
 
 ## frost status
 
 최근 스냅샷, 일정, 백업 상태를 보여 줍니다. 자세한 내용은 [백업 확인](#checking-backups)을 참고하세요.
 
 ```sh
-frost status [--verify] [--all]
+frost status [--verify] [--all] [--json]
 ```
 
 | 옵션 | 동작 |
 | --- | --- |
 | `--verify` | 먼저 새로 검사합니다 |
 | `-a`, `--all` | 최신 10개만이 아니라 모든 스냅샷을 보여 줍니다 |
+| `--json` | 스크립트에서 쓸 수 있게 상태를 JSON으로 출력합니다 |
 
 ## frost browse
 
@@ -70,6 +72,19 @@ frost status [--verify] [--all]
 ```sh
 frost browse
 ```
+
+## frost delete
+
+스냅샷과 그 스냅샷만 쓰는 데이터를 삭제합니다. 무엇이 사라지는지 보여 주고 먼저 확인합니다. 자세한 내용은 [스냅샷 삭제](#deleting-snapshots)를 참고하세요.
+
+```sh
+frost delete <snapshots...> [--dry-run] [--yes]
+```
+
+| 옵션 | 동작 |
+| --- | --- |
+| `-n`, `--dry-run` | 무엇을 삭제할지 보여 주기만 하고 실제로는 삭제하지 않습니다 |
+| `-y`, `--yes` | 삭제하기 전에 확인하지 않습니다 |
 
 ## frost config
 

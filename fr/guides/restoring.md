@@ -28,7 +28,7 @@ frost restore maple-absurd-3f1c --overwrite
 
 | Vous tapez | Vous obtenez |
 | --- | --- |
-| `latest` | L'instantané le plus récent |
+| `latest` | L'instantané le plus récent de cet ordinateur |
 | `maple-absurd-3f1c`, ou simplement `maple` | L'instantané portant cet identifiant, ou le seul dont l'identifiant commence par ce que vous avez tapé |
 | `3 days ago`, `12h`, `2w`, `1 month ago` | L'instantané le plus récent à ce moment-là ou avant |
 | `yesterday`, `today` | L'instantané le plus récent à la fin de ce jour-là |
@@ -37,6 +37,8 @@ frost restore maple-absurd-3f1c --overwrite
 Les durées relatives s'écrivent en anglais et acceptent les minutes (`m`), heures (`h`), jours (`d`), semaines (`w`), mois (`mo`) et années (`y`), ou les mots en toutes lettres. Mettez entre guillemets ce qui contient une espace, comme `"3 days ago"`.
 
 `frost status` liste vos instantanés et leurs identifiants. Si ce que vous tapez correspond à plusieurs identifiants, Frost vous demande d'en taper davantage.
+
+`latest` et les dates désignent les instantanés de cet ordinateur. Si d'autres ordinateurs sauvegardent vers le même stockage, ajoutez `--computer <name>` pour utiliser ceux de l'un d'eux. Un identifiant fonctionne pour l'instantané de n'importe quel ordinateur.
 
 ## Où vont les fichiers
 

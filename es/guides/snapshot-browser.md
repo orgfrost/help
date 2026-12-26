@@ -35,10 +35,13 @@ Las instantáneas aparecen de la más reciente a la más antigua, agrupadas por 
 | Tecla | Qué hace |
 | --- | --- |
 | `[enter]` | Abrir los archivos de la instantánea |
-| `[d]` | Compararla con la instantánea anterior |
+| `[d]` | Compararla con la instantánea anterior del mismo equipo |
 | `[m]` | Marcarla. Después pulsa `[d]` sobre otra instantánea para comparar las dos |
+| `[x]` | Borrarla. Frost muestra cuánto espacio libera, y `[y]` lo confirma |
 
 Una comparación enumera lo que se añadió, se quitó y se modificó entre las dos instantáneas.
+
+El borrado no se puede deshacer. [Borrar instantáneas](#deleting-snapshots) explica qué se va y qué se queda.
 
 ## Archivos
 
@@ -52,6 +55,9 @@ Ves tus carpetas y archivos exactamente como estaban en esa instantánea.
 | `[a]` | Seleccionar o deseleccionar todo lo de esta carpeta |
 | `[c]` | Borrar la selección |
 | `[r]` | Restaurar la selección, o el elemento resaltado si no hay nada seleccionado |
+| `[/]` | Buscar un archivo o una carpeta por su nombre |
+
+Después de `[/]`, escribe parte de un nombre. No importan las mayúsculas. Añade una `/` para buscar en la ruta completa, como en `taxes/2025`. Muévete por los resultados con `[↑]` y `[↓]`, y pulsa `[enter]` para ir a uno en su carpeta.
 
 ## Restaurar
 

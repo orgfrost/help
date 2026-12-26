@@ -1,6 +1,6 @@
 # Befehle
 
-Frost hat acht Befehle. `frost -h` listet sie alle auf, mit jeder Option.
+Frost hat neun Befehle. `frost -h` listet sie alle auf, mit jeder Option.
 
 ## Globale Optionen
 
@@ -49,19 +49,21 @@ frost restore [snapshot] [paths...] --beside | --to <dir> | --overwrite
 | `--to <dir>` | Stellt in einen neuen Ordner innerhalb dieses Ordners wieder her |
 | `--overwrite` | Stellt über die Originale wieder her und ersetzt, was dort liegt. Fragt vorher nach |
 | `-y`, `--yes` | Fragt vor dem Überschreiben nicht nach |
+| `--computer <name>` | Verwendet für `latest` und Zeitangaben die Snapshots eines anderen Computers |
 
 ## frost status
 
 Zeigt die neuesten Snapshots, den Zeitplan und den Zustand deiner Backups. Siehe [Backups prüfen](#checking-backups).
 
 ```sh
-frost status [--verify] [--all]
+frost status [--verify] [--all] [--json]
 ```
 
 | Option | Wirkung |
 | --- | --- |
 | `--verify` | Führt vorher eine neue Prüfung aus |
 | `-a`, `--all` | Listet alle Snapshots auf, nicht nur die letzten 10 |
+| `--json` | Gibt den Status als JSON aus, für Skripte |
 
 ## frost browse
 
@@ -70,6 +72,19 @@ frost status [--verify] [--all]
 ```sh
 frost browse
 ```
+
+## frost delete
+
+Löscht Snapshots und die Daten, die nur sie nutzen. Zeigt, was verschwindet, und fragt vorher nach. Siehe [Snapshots löschen](#deleting-snapshots).
+
+```sh
+frost delete <snapshots...> [--dry-run] [--yes]
+```
+
+| Option | Wirkung |
+| --- | --- |
+| `-n`, `--dry-run` | Zeigt, was gelöscht würde, ohne etwas zu löschen |
+| `-y`, `--yes` | Fragt vor dem Löschen nicht nach |
 
 ## frost config
 

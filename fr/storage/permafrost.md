@@ -39,9 +39,9 @@ Les erreurs de Permafrost en donnent la raison. Les commandes qui accèdent à v
 | --- | --- |
 | the Permafrost access key was rejected | La clé est erronée, une clé plus récente l'a remplacée, ou le compte a été fermé. Le message précise lequel. Utilisez votre clé la plus récente, ou obtenez-en une nouvelle |
 | uploads are paused | Permafrost n'accepte pas de nouvelles sauvegardes pour le moment. Les restaurations fonctionnent toujours. Le message indique pourquoi, jusqu'à quand et quoi faire |
-| your Permafrost storage is full | L'envoi ne tient plus. Le message indique combien vous stockez et quoi faire |
+| your Permafrost storage is full | L'envoi ne tient plus. Le message indique combien vous stockez et quoi faire. [Supprimer des instantanés](#deleting-snapshots) inutiles fait aussi de la place |
 
-Dans l'assistant, les deux premiers s'affichent sous la forme « Permafrost didn't accept that access key » et « Permafrost won't store backups with that access key », suivis de la même raison.
+Dans l'assistant, les deux premiers s'affichent sous la forme « Permafrost rejected the access key » et « Permafrost won't store backups with that access key », suivis de la même raison.
 
 ## Un serveur compatible
 

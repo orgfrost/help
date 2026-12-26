@@ -1,6 +1,6 @@
 # Comandos
 
-O Frost tem oito comandos. O `frost -h` lista todos, com cada opção.
+O Frost tem nove comandos. O `frost -h` lista todos, com cada opção.
 
 ## Opções globais
 
@@ -49,19 +49,21 @@ frost restore [snapshot] [paths...] --beside | --to <dir> | --overwrite
 | `--to <dir>` | Restaura em uma pasta nova dentro desta pasta |
 | `--overwrite` | Restaura por cima dos originais, substituindo o que estiver lá. Pergunta antes |
 | `-y`, `--yes` | Não pergunta antes de sobrescrever |
+| `--computer <name>` | Usa os snapshots de outro computador para `latest` e datas |
 
 ## frost status
 
 Mostra os snapshots recentes, o agendamento e a integridade dos seus backups. Veja [Verificar seus backups](#checking-backups).
 
 ```sh
-frost status [--verify] [--all]
+frost status [--verify] [--all] [--json]
 ```
 
 | Opção | O que faz |
 | --- | --- |
 | `--verify` | Faz uma verificação nova antes |
 | `-a`, `--all` | Lista todos os snapshots, não só os 10 mais recentes |
+| `--json` | Mostra o status em JSON, para scripts |
 
 ## frost browse
 
@@ -70,6 +72,19 @@ Abre o navegador de snapshots. Veja [O navegador de snapshots](#snapshot-browser
 ```sh
 frost browse
 ```
+
+## frost delete
+
+Apaga snapshots e os dados que só eles usam. Mostra o que será apagado e pergunta antes. Veja [Apagar snapshots](#deleting-snapshots).
+
+```sh
+frost delete <snapshots...> [--dry-run] [--yes]
+```
+
+| Opção | O que faz |
+| --- | --- |
+| `-n`, `--dry-run` | Mostra o que seria apagado, sem apagar nada |
+| `-y`, `--yes` | Não pergunta antes de apagar |
 
 ## frost config
 

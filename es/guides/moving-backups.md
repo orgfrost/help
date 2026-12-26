@@ -12,7 +12,7 @@ Permafrost no tiene una carpeta que mover, así que tus copias no pueden entrar 
 
 ## Mover el repositorio
 
-El repositorio es la carpeta de tu almacenamiento que contiene `frost.repo`, `chunks/`, `snapshots/` y `trees/`. Mueve o copia las cuatro, con todos los objetos que contienen, y deja sus nombres exactamente como están. Mover solo `frost.repo` no mueve tus copias.
+El repositorio es la carpeta de tu almacenamiento que contiene `frost.repo`, `chunks/`, `snapshots/` y `trees/`, además de `deletions/` si has borrado instantáneas. Muévelo o cópialo entero, con todos los objetos que contiene, y deja los nombres exactamente como están. Hazlo cuando no haya ninguna copia ni ningún borrado en marcha. Mover solo `frost.repo` no mueve tus copias.
 
 Un servidor propio, un disco local y un almacenamiento S3 contienen los mismos archivos, así que puedes copiar un repositorio entre ellos con rsync, rclone o un gestor de archivos. Por ejemplo, este comando copia las copias de un disco a un servidor:
 

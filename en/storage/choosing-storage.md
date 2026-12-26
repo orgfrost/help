@@ -39,7 +39,7 @@ The S3 entries were checked against each project's documentation and source code
 - **A copy away from home.** A drive or server at home can be lost in the same fire or break-in as your computer. A server somewhere else, Permafrost or a cloud provider isn't. For anything irreplaceable, keep a second, independent copy in another place.
 - **Cost to restore.** Some cloud providers charge for downloads. A full restore downloads everything, and each spot check downloads a small sample.
 - **Archive storage classes.** Frost reads chunks back directly, so don't move its objects to an archive class that has to be thawed before reading.
-- **Deleting and expiring.** Frost never deletes your backups. Don't add lifecycle rules or cleanup jobs that delete or expire files in its folder, because snapshots share chunks.
+- **Deleting and expiring.** Frost only deletes snapshots when you ask it to, as [Deleting snapshots](#deleting-snapshots) explains. Don't add lifecycle rules or cleanup jobs that delete or expire files in its folder, because snapshots share chunks.
 - **Limited access.** Give Frost an access key that only reaches its own bucket, or a server account that can't change anything else you care about.
 
 ## Changing storage later

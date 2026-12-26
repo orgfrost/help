@@ -14,6 +14,10 @@ Frost 找不到 `config.toml`。运行 `frost init`。如果你使用了 `--conf
 
 另一个 Frost 进程正在使用你的备份，通常是计划备份。如果是计划备份，Frost 会提示 "a scheduled backup is already running"，并说明它何时开始。等它结束后再试。删除 Frost 的锁文件并不能停止那个进程。
 
+## "is backing up to this storage" 或 "snapshots are being deleted from"
+
+共用存储的另一台电脑正在备份或删除快照，这两件事不能同时进行。等它结束后再试。如果那台电脑中途关机了，它的占用会在 30 分钟内解除。
+
 ## "the local encryption key does not match"
 
 你的存储中的备份是用另一个密钥创建的。运行 `frost key verify`，输入你抄写的恢复短语，看看它对应的是哪个密钥。如果它就是正确的那个，用它运行 `frost key import`。
@@ -23,6 +27,10 @@ Frost 找不到 `config.toml`。运行 `frost init`。如果你使用了 `--conf
 "has no Frost repository" 这类提示，意味着你的备份不在 Frost 正在查找的位置。错误信息会说明它们上次是在哪里打开的，以及如何找回它们。参见[迁移备份](#moving-backups)。
 
 如果你的访问密钥仍然有效，备份却从 Permafrost 消失了，那它们很可能是用这个密钥删除的。请立即发邮件到 care@getfro.st。如果别人可能拿到了你的密钥，请到 [getfro.st/perma/recover](https://getfro.st/perma/recover) 领取新密钥。
+
+## "repository format v3 isn't supported by this Frost"
+
+共用这个存储的另一台电脑删除过快照，而这台电脑上的 Frost 版本太旧，之后就打不开这个存储了。运行 `frost update`。
 
 ## 设置程序无法连接
 
@@ -101,7 +109,7 @@ Frost 跳过了这些文件，其余内容照常保存。常见原因有：你�
 
 你在 `config.toml` 里修改了备份的位置，Frost 第一次使用新位置时发现了问题。消息的其余部分说明了是什么问题。参见[迁移备份](#moving-backups)。
 
-## "scheduled job is missing"
+## "scheduled job missing"
 
 计划任务被删除或关闭了。用 `frost config set schedule.enabled true` 恢复它。
 

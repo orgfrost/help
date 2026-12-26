@@ -44,7 +44,7 @@ With automatic backups on, you rarely need to run this yourself. See [Automatic 
 frost backup --dry-run
 ```
 
-A dry run lists every file with new data to upload and the total, without uploading anything or saving a snapshot. `-n` is short for `--dry-run`.
+A dry run lists every file with new data to upload and the total, without uploading anything or saving a snapshot. If you've set how many snapshots to keep, it also lists the ones the next backup would delete. `-n` is short for `--dry-run`.
 
 ## Options
 
@@ -92,6 +92,16 @@ After a backup that saves a snapshot, Frost downloads a few random chunks, 20 by
 ## Interrupted backups
 
 If a backup stops partway, because of a lost connection, a closed laptop or `Ctrl+C`, nothing already uploaded is wasted. Frost records chunks as they upload, and the next backup skips them.
+
+## Upload speed
+
+Frost uploads as fast as your connection allows. To leave room for everything else, set a limit in megabits per second:
+
+```sh
+frost config set upload.limit 20
+```
+
+`0` removes the limit. It doesn't apply to a local drive.
 
 ## Near a scheduled backup
 

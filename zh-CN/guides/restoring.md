@@ -28,7 +28,7 @@ frost restore maple-absurd-3f1c --overwrite
 
 | 你输入 | 得到 |
 | --- | --- |
-| `latest` | 最新的快照 |
+| `latest` | 这台电脑最新的快照 |
 | `maple-absurd-3f1c`，或者只输入 `maple` | ID 为该值的快照，或者 ID 以你输入的内容开头的唯一一个快照 |
 | `3 days ago`、`12h`、`2w`、`1 month ago` | 在该时间点或之前最新的快照 |
 | `yesterday`、`today` | 截至那天结束时最新的快照 |
@@ -37,6 +37,8 @@ frost restore maple-absurd-3f1c --overwrite
 时间可以用分钟（`m`）、小时（`h`）、天（`d`）、周（`w`）、月（`mo`）和年（`y`）表示，也可以写出完整的英文单词。带空格的内容要加引号，比如 `"3 days ago"`。
 
 `frost status` 会列出你的快照及其 ID。如果你输入的内容匹配到多个 ID，Frost 会让你多输入几个字符。
+
+`latest` 和时间指的都是这台电脑的快照。如果还有其他电脑备份到同一个存储，加上 `--computer <name>` 就能使用其中一台的快照。ID 则适用于任何一台电脑的快照。
 
 ## 文件恢复到哪里
 

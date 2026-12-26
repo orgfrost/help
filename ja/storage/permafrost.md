@@ -39,9 +39,9 @@ Permafrost のエラーには理由が書かれています。バックアップ
 | --- | --- |
 | the Permafrost access key was rejected | キーが間違っている、新しいキーに置き換えられた、またはアカウントが閉じられた、のいずれかです。どれに当たるかはメッセージに書かれています。最新のキーを使うか、新しいキーを取得してください |
 | uploads are paused | Permafrost は今のところ新しいバックアップを受け付けていません。復元は引き続き使えます。理由、期限、対処はメッセージに書かれています |
-| your Permafrost storage is full | このアップロードは収まりません。保存している量と対処はメッセージに書かれています |
+| your Permafrost storage is full | このアップロードは収まりません。保存している量と対処はメッセージに書かれています。不要なスナップショットを削除しても空きができます。詳しくは[スナップショットの削除](#deleting-snapshots)を参照してください |
 
-セットアップでは、最初の 2 つは "Permafrost didn't accept that access key" と "Permafrost won't store backups with that access key" と表示され、そのあとに同じ理由が続きます。
+セットアップでは、最初の 2 つは "Permafrost rejected the access key" と "Permafrost won't store backups with that access key" と表示され、そのあとに同じ理由が続きます。
 
 ## 互換サーバー
 

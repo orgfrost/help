@@ -88,9 +88,19 @@ Mit systemd versucht Frost, Lingering für deinen Benutzer einzuschalten (`login
 
 Ein Protokoll über 1 MiB wird vor dem nächsten Lauf geleert. `frost status` zeigt außerdem, ob das letzte Backup geklappt hat.
 
+## Wenn ein Backup fehlschlägt
+
+Schlägt ein geplantes Backup fehl, zeigt Frost eine Desktop-Benachrichtigung mit dem Grund. Solange Backups weiter fehlschlagen, erscheint höchstens eine am Tag. Unter Linux wird dafür `notify-send` gebraucht. Unter Windows erscheint sie im Namen von Windows PowerShell, unter macOS im Namen von Script Editor.
+
+So schaltest du Benachrichtigungen aus:
+
+```sh
+frost config set notify.failed false
+```
+
 ## Wenn der Auftrag verschwindet
 
-Wird der Auftrag gelöscht oder ausgeschaltet, meldet `frost status` „scheduled job is missing“ (der geplante Auftrag fehlt). Stell ihn so wieder her:
+Wird der Auftrag gelöscht oder ausgeschaltet, meldet `frost status` „scheduled job missing“ (der geplante Auftrag fehlt). Stell ihn so wieder her:
 
 ```sh
 frost config set schedule.enabled true

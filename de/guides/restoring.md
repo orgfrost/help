@@ -28,7 +28,7 @@ frost restore maple-absurd-3f1c --overwrite
 
 | Du gibst ein | Du bekommst |
 | --- | --- |
-| `latest` | Den neuesten Snapshot |
+| `latest` | Den neuesten Snapshot dieses Computers |
 | `maple-absurd-3f1c` oder nur `maple` | Den Snapshot mit dieser ID, oder den einzigen, dessen ID mit deiner Eingabe beginnt |
 | `3 days ago`, `12h`, `2w`, `1 month ago` | Den neuesten Snapshot zu diesem Zeitpunkt oder davor |
 | `yesterday`, `today` | Den neuesten Snapshot bis zum Ende dieses Tages |
@@ -37,6 +37,8 @@ frost restore maple-absurd-3f1c --overwrite
 Relative Zeitangaben schreibst du auf Englisch. Sie verstehen Minuten (`m`), Stunden (`h`), Tage (`d`), Wochen (`w`), Monate (`mo`) und Jahre (`y`), auch ausgeschrieben. Setz alles mit Leerzeichen in Anführungszeichen, etwa `"3 days ago"`.
 
 `frost status` listet deine Snapshots mit ihren IDs auf. Passt deine Eingabe zu mehr als einer ID, bittet Frost dich, mehr davon einzugeben.
+
+`latest` und Zeitangaben beziehen sich auf Snapshots dieses Computers. Sichern andere Computer in denselben Speicher, füge `--computer <name>` hinzu, um die Snapshots eines anderen zu verwenden. Eine ID funktioniert für den Snapshot jedes Computers.
 
 ## Wohin die Dateien kommen
 

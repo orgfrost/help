@@ -35,10 +35,13 @@ Os snapshots aparecem do mais recente para o mais antigo, agrupados por data. Em
 | Tecla | O que faz |
 | --- | --- |
 | `[enter]` | Abre os arquivos do snapshot |
-| `[d]` | Compara com o snapshot anterior |
+| `[d]` | Compara com o snapshot anterior do mesmo computador |
 | `[m]` | Marca o snapshot. Depois pressione `[d]` em outro snapshot para comparar os dois |
+| `[x]` | Apaga o snapshot. O Frost mostra quanto espaço isso libera, e `[y]` confirma |
 
 Uma comparação lista o que foi adicionado, removido e modificado entre os dois snapshots.
+
+Não dá para desfazer uma exclusão. [Apagar snapshots](#deleting-snapshots) explica o que some e o que fica.
 
 ## Arquivos
 
@@ -52,6 +55,9 @@ Você vê suas pastas e arquivos exatamente como estavam naquele snapshot.
 | `[a]` | Seleciona ou desmarca tudo nesta pasta |
 | `[c]` | Limpa a seleção |
 | `[r]` | Restaura a seleção, ou o item destacado se nada estiver selecionado |
+| `[/]` | Procura um arquivo ou uma pasta pelo nome |
+
+Depois de `[/]`, digite parte de um nome. Maiúsculas e minúsculas não fazem diferença. Inclua uma `/` para procurar no caminho inteiro, como em `taxes/2025`. Percorra os resultados com `[↑]` e `[↓]` e pressione `[enter]` para ir até um deles na pasta em que está.
 
 ## Restaurar
 

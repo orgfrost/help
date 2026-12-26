@@ -88,9 +88,19 @@ With systemd, Frost tries to turn on lingering for your user (`loginctl enable-l
 
 A log larger than 1 MiB is emptied before the next run. `frost status` also shows whether the last backup worked.
 
+## When a backup fails
+
+If a scheduled backup fails, Frost shows a desktop notification with the reason. While backups keep failing, it shows at most one a day. On Linux, this needs `notify-send`. Windows shows it under Windows PowerShell, and macOS under Script Editor.
+
+To turn notifications off:
+
+```sh
+frost config set notify.failed false
+```
+
 ## If the job goes missing
 
-If the job is deleted or switched off, `frost status` says "scheduled job is missing". Put it back with:
+If the job is deleted or switched off, `frost status` says "scheduled job missing". Put it back with:
 
 ```sh
 frost config set schedule.enabled true

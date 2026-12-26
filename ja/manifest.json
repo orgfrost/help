@@ -22,6 +22,7 @@
                 { "id": "scheduling", "title": "自動バックアップ", "path": "ja/guides/scheduling.md" },
                 { "id": "excluding-files", "title": "ファイルの除外", "path": "ja/guides/excluding-files.md" },
                 { "id": "checking-backups", "title": "バックアップの確認", "path": "ja/guides/checking-backups.md" },
+                { "id": "deleting-snapshots", "title": "スナップショットの削除", "path": "ja/guides/deleting-snapshots.md" },
                 { "id": "new-computer", "title": "新しいコンピュータでの復元", "path": "ja/guides/new-computer.md" },
                 { "id": "moving-backups", "title": "バックアップの移動", "path": "ja/guides/moving-backups.md" }
             ]

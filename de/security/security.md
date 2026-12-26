@@ -24,6 +24,7 @@ Wer deinen Speicher betreibt oder lesen kann, sieht Folgendes. Das ist ein Cloud
 - Welche Objekte Blöcke, Snapshot-Köpfe oder Indizes von Dateilisten sind.
 - Wann du sicherst und wiederherstellst, und von welcher IP-Adresse aus.
 - Wie viele neue Daten jedes Backup hochlädt, was andeutet, wie viel sich geändert hat. Ein Backup ohne Neues speichert keinen Snapshot, neue Snapshots verraten also, wann sich etwas geändert hat.
+- Wann du Snapshots löschst und welche Objekte dabei verschwinden.
 - Ungefähr, wie groß eine kleine Datei nach der Kompression ist, aber nicht, was sie ist oder wie sie heißt. Große Dateien werden in Blöcke unterschiedlicher Größe zerlegt und tauchen deshalb nicht als ein einziges Objekt ihrer Größe auf.
 
 Er kann nicht prüfen, ob du eine bestimmte bekannte Datei hast. Sowohl die Blocknamen als auch die Blockgrenzen hängen von deinem Schlüssel ab.

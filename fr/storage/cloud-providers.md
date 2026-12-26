@@ -11,7 +11,7 @@ S3 prend en charge les écritures conditionnelles dont Frost a besoin.
 1. Créez un bucket dans la console AWS et notez sa région, comme `us-east-1`.
 2. Créez un utilisateur IAM pour Frost et créez-lui une clé d'accès : IAM > Users > your user > Security credentials > Create access key.
 
-Frost doit pouvoir lire, lister, écrire et supprimer des objets dans le bucket, même si le seul objet qu'il supprime est le petit objet de test que l'assistant crée lors de la connexion. Une stratégie comme celle-ci suffit. Remplacez `my-backups` par le nom de votre bucket :
+Frost doit pouvoir lire, lister, écrire et supprimer des objets dans le bucket. Il supprime le petit objet de test que l'assistant crée lors de la connexion, ses propres verrous et les instantanés que vous supprimez. Une stratégie comme celle-ci suffit. Remplacez `my-backups` par le nom de votre bucket :
 
 ```json
 {

@@ -54,7 +54,12 @@ Vor dem Speichern prüft nichts die Datei. Lässt sie sich nicht einlesen, melde
 | `schedule.time` | `15:00` | Die Uhrzeit der Backups im 24-Stunden-Format. Siehe [Automatische Backups](#scheduling) |
 | `schedule.day` | `sunday` | Der Tag wöchentlicher Backups, `sunday` bis `saturday` |
 | `schedule.catch_up` | `true` | Ein verpasstes Backup nachholen, sobald dein Computer wieder da ist. `false` überspringt verpasste Backups |
+| `keep.daily` | `0` | Behält den neuesten Snapshot von so vielen Tagen und löscht die übrigen nach einem Backup. Siehe [Snapshots löschen](#deleting-snapshots) |
+| `keep.weekly` | `0` | Dasselbe für Wochen |
+| `keep.monthly` | `0` | Dasselbe für Monate |
 | `verify.sample` | `20` | Wie viele Blöcke die Stichprobenprüfung herunterlädt. `0` schaltet sie aus |
+| `notify.failed` | `true` | Zeigt eine Desktop-Benachrichtigung, wenn ein geplantes Backup fehlschlägt |
+| `upload.limit` | `0` | Die höchste Upload-Geschwindigkeit in Megabit pro Sekunde. `0` bedeutet keine Grenze |
 | `update.auto` | `true` | Neue Versionen nach geplanten Backups installieren. `false` informiert nur darüber |
 | `storage.backend` | | `permafrost`, `s3`, `sftp` für [Eigener Server](#self-hosted) oder `local` für ein [lokales Laufwerk](#local-drive) |
 | `storage.sftp.host` | | Die SSH-Adresse deines Servers, zum Beispiel `me@nas.local`, oder ein `Host` aus deiner SSH-Konfiguration |

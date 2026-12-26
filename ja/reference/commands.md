@@ -1,6 +1,6 @@
 # コマンド
 
-Frost には 8 つのコマンドがあります。`frost -h` で、すべてのコマンドとオプションを一覧できます。
+Frost には 9 つのコマンドがあります。`frost -h` で、すべてのコマンドとオプションを一覧できます。
 
 ## 共通オプション
 
@@ -49,19 +49,21 @@ frost restore [snapshot] [paths...] --beside | --to <dir> | --overwrite
 | `--to <dir>` | 指定したフォルダの中の新しいフォルダに復元します |
 | `--overwrite` | 元のファイルに上書きして復元し、そこにあるものを置き換えます。事前に確認します |
 | `-y`, `--yes` | 上書きの前に確認しません |
+| `--computer <name>` | `latest` と日時で、別のコンピュータのスナップショットを使います |
 
 ## frost status
 
 最近のスナップショット、スケジュール、バックアップの健全性を表示します。詳しくは[バックアップの確認](#checking-backups)を参照してください。
 
 ```sh
-frost status [--verify] [--all]
+frost status [--verify] [--all] [--json]
 ```
 
 | オプション | 動作 |
 | --- | --- |
 | `--verify` | 先に新しくチェックを行います |
 | `-a`, `--all` | 最新の 10 個だけでなく、すべてのスナップショットを表示します |
+| `--json` | スクリプト向けに、状態を JSON で出力します |
 
 ## frost browse
 
@@ -70,6 +72,19 @@ frost status [--verify] [--all]
 ```sh
 frost browse
 ```
+
+## frost delete
+
+スナップショットと、それだけが使っているデータを削除します。先に削除する内容を表示して確認します。詳しくは[スナップショットの削除](#deleting-snapshots)を参照してください。
+
+```sh
+frost delete <snapshots...> [--dry-run] [--yes]
+```
+
+| オプション | 動作 |
+| --- | --- |
+| `-n`, `--dry-run` | 何を削除するかを表示し、実際には削除しません |
+| `-y`, `--yes` | 削除の前に確認しません |
 
 ## frost config
 

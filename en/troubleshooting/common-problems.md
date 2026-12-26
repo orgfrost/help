@@ -14,6 +14,10 @@ The key file is missing. If this computer already has storage set up, run `frost
 
 Another Frost process is using your backups, usually a scheduled backup. When it is one, Frost says "a scheduled backup is already running" and when it started. Wait for it to finish and try again. Deleting Frost's lock file doesn't stop the other process.
 
+## "is backing up to this storage" or "snapshots are being deleted from"
+
+Another computer that shares your storage is in the middle of a backup or a deletion, and the two can't overlap. Try again once it finishes. If that computer was switched off partway, its hold ends within 30 minutes.
+
 ## "the local encryption key does not match"
 
 Your storage holds backups made with a different key. Run `frost key verify` and type the phrase you wrote down to see which key it is. If it's the right one, run `frost key import` with it.
@@ -23,6 +27,10 @@ Your storage holds backups made with a different key. Run `frost key verify` and
 Messages like "has no Frost repository" mean your backups aren't where Frost is looking. The error says where they were last opened and how to get back to them. See [Moving your backups](#moving-backups).
 
 If your backups are gone from Permafrost while your access key still works, they were most likely deleted using that key. Email care@getfro.st straight away. If someone else might have your key, get a new one at [getfro.st/perma/recover](https://getfro.st/perma/recover).
+
+## "repository format v3 isn't supported by this Frost"
+
+Another computer that shares this storage has deleted snapshots, and this computer's Frost is too old to open the storage since then. Run `frost update`.
 
 ## Setup can't connect
 
@@ -101,7 +109,7 @@ You edited `config.toml`, and Frost couldn't update the scheduled job to match. 
 
 You changed where backups go in `config.toml`, and Frost found a problem with the new location the first time it used it. The rest of the message says what. See [Moving your backups](#moving-backups).
 
-## "scheduled job is missing"
+## "scheduled job missing"
 
 The scheduled job was deleted or switched off. Put it back with `frost config set schedule.enabled true`.
 

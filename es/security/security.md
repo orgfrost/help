@@ -24,6 +24,7 @@ Quien gestiona tu almacenamiento, o puede leerlo, ve lo siguiente. Es un proveed
 - Qué objetos son fragmentos, cabeceras de instantánea o índices de listas de archivos.
 - Cuándo haces copias y restauras, y desde qué dirección IP.
 - Cuántos datos nuevos sube cada copia, lo que da una pista de cuánto ha cambiado. Una copia sin cambios no guarda instantánea, así que las instantáneas nuevas indican cuándo ha cambiado algo.
+- Cuándo borras instantáneas y qué objetos desaparecen.
 - Aproximadamente cuánto ocupa un archivo pequeño una vez comprimido, pero no qué es ni cómo se llama. Los archivos grandes se dividen en fragmentos de distintos tamaños, así que no aparecen como un único objeto de su tamaño.
 
 No puede comprobar si tienes un archivo conocido concreto. Tanto los nombres de los fragmentos como los puntos de corte dependen de tu clave.

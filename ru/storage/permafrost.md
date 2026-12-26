@@ -39,9 +39,9 @@ frost config set storage.permafrost.token <new key>
 | --- | --- |
 | the Permafrost access key was rejected | Ключ неверный, его заменил более новый ключ или учётная запись закрыта. В сообщении сказано, что именно. Используйте самый новый ключ или получите новый |
 | uploads are paused | Permafrost пока не принимает новые резервные копии. Восстановление по-прежнему работает. В сообщении сказано, почему, до какого срока и что делать |
-| your Permafrost storage is full | Загрузка не помещается. В сообщении сказано, сколько вы храните и что делать |
+| your Permafrost storage is full | Загрузка не помещается. В сообщении сказано, сколько вы храните и что делать. Место освободится и после удаления ненужных снимков. Подробнее в разделе [Удаление снимков](#deleting-snapshots) |
 
-В мастере первые два сообщения выглядят как «Permafrost didn't accept that access key» и «Permafrost won't store backups with that access key», а после них следует та же причина.
+В мастере первые два сообщения выглядят как «Permafrost rejected the access key» и «Permafrost won't store backups with that access key», а после них следует та же причина.
 
 ## Совместимый сервер
 

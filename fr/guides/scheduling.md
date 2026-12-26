@@ -88,9 +88,19 @@ Avec systemd, Frost essaie d'activer lingering pour votre utilisateur (`loginctl
 
 Un journal de plus de 1 Mio est vidé avant l'exécution suivante. `frost status` indique aussi si la dernière sauvegarde a réussi.
 
+## Quand une sauvegarde échoue
+
+Si une sauvegarde planifiée échoue, Frost affiche une notification sur le bureau avec la raison. Tant que les sauvegardes continuent d'échouer, il en affiche au plus une par jour. Sous Linux, il faut `notify-send`. La notification apparaît au nom de Windows PowerShell sous Windows, et de Script Editor sous macOS.
+
+Pour désactiver les notifications :
+
+```sh
+frost config set notify.failed false
+```
+
 ## Si la tâche disparaît
 
-Si la tâche est supprimée ou désactivée, `frost status` affiche « scheduled job is missing » (la tâche planifiée est manquante). Remettez-la en place avec :
+Si la tâche est supprimée ou désactivée, `frost status` affiche « scheduled job missing » (la tâche planifiée est manquante). Remettez-la en place avec :
 
 ```sh
 frost config set schedule.enabled true

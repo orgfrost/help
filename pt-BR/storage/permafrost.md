@@ -39,9 +39,9 @@ Os erros do Permafrost dizem o motivo. Os comandos que acessam seus backups para
 | --- | --- |
 | the Permafrost access key was rejected | A chave está errada, uma chave mais nova a substituiu ou a conta foi encerrada. A mensagem diz qual dos casos. Use a sua chave mais recente ou consiga uma nova |
 | uploads are paused | O Permafrost não está aceitando backups novos por enquanto. Restaurar continua funcionando. A mensagem diz por quê, até quando e o que fazer |
-| your Permafrost storage is full | O envio não cabe. A mensagem diz quanto você armazena e o que fazer |
+| your Permafrost storage is full | O envio não cabe. A mensagem diz quanto você armazena e o que fazer. [Apagar snapshots](#deleting-snapshots) de que você não precisa também abre espaço |
 
-Na configuração, os dois primeiros aparecem como "Permafrost didn't accept that access key" e "Permafrost won't store backups with that access key", seguidos do mesmo motivo.
+Na configuração, os dois primeiros aparecem como "Permafrost rejected the access key" e "Permafrost won't store backups with that access key", seguidos do mesmo motivo.
 
 ## Um servidor compatível
 

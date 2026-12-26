@@ -54,7 +54,12 @@ Frost는 지정한 편집기에서 `config.toml`의 사본을 엽니다. 지정�
 | `schedule.time` | `15:00` | 백업 시각(24시간제). 자세한 내용은 [자동 백업](#scheduling)을 참고하세요 |
 | `schedule.day` | `sunday` | 매주 백업하는 요일. `sunday`부터 `saturday`까지 |
 | `schedule.catch_up` | `true` | 백업을 놓쳤을 때 컴퓨터가 돌아오면 백업합니다. `false`면 놓친 백업을 건너뜁니다 |
+| `keep.daily` | `0` | 이 일수만큼 날마다 최신 스냅샷을 남기고, 백업 후 나머지를 삭제합니다. 자세한 내용은 [스냅샷 삭제](#deleting-snapshots)를 참고하세요 |
+| `keep.weekly` | `0` | 주 단위로 똑같이 합니다 |
+| `keep.monthly` | `0` | 월 단위로 똑같이 합니다 |
 | `verify.sample` | `20` | 표본 검사에서 내려받을 청크 수. `0`이면 검사를 끕니다 |
+| `notify.failed` | `true` | 예약 백업이 실패하면 데스크톱 알림을 표시합니다 |
+| `upload.limit` | `0` | 업로드 속도의 한도(초당 메가비트). `0`이면 한도가 없습니다 |
 | `update.auto` | `true` | 예약된 백업 후 새 릴리스를 설치할지. `false`면 알려 주기만 합니다 |
 | `storage.backend` | | `permafrost`, `s3`, [셀프 호스팅](#self-hosted)은 `sftp`, [로컬 드라이브](#local-drive)는 `local` |
 | `storage.sftp.host` | | 서버의 SSH 주소. 예: `me@nas.local`, 또는 SSH 설정의 `Host` |

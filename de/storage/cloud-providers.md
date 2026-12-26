@@ -11,7 +11,7 @@ S3 unterstützt die bedingten Schreibvorgänge, die Frost braucht.
 1. Leg in der AWS-Konsole einen Bucket an und notiere seine Region, zum Beispiel `us-east-1`.
 2. Leg einen IAM-Benutzer für Frost an und erstelle einen Zugriffsschlüssel für ihn: IAM > Users > your user > Security credentials > Create access key.
 
-Frost muss im Bucket Objekte lesen, auflisten, schreiben und löschen können, auch wenn das einzige Objekt, das es löscht, das kleine Testobjekt ist, das die Einrichtung beim Verbinden anlegt. Eine Richtlinie wie diese reicht aus. Ersetze `my-backups` durch den Namen deines Buckets:
+Frost muss im Bucket Objekte lesen, auflisten, schreiben und löschen können. Es löscht das kleine Testobjekt, das die Einrichtung beim Verbinden anlegt, seine eigenen Sperren und die Snapshots, die du löschst. Eine Richtlinie wie diese reicht aus. Ersetze `my-backups` durch den Namen deines Buckets:
 
 ```json
 {

@@ -44,7 +44,7 @@ Com os backups automáticos ligados, você raramente precisa executar isso. Veja
 frost backup --dry-run
 ```
 
-Uma simulação lista cada arquivo com dados novos para enviar e o total, sem enviar nada nem salvar snapshot. `-n` é a forma curta de `--dry-run`.
+Uma simulação lista cada arquivo com dados novos para enviar e o total, sem enviar nada nem salvar snapshot. Se você definiu quantos snapshots manter, ela também lista os que o próximo backup apagaria. `-n` é a forma curta de `--dry-run`.
 
 ## Opções
 
@@ -92,6 +92,16 @@ Depois de um backup que salva um snapshot, o Frost baixa alguns blocos aleatóri
 ## Backups interrompidos
 
 Se um backup parar no meio, por causa de uma conexão perdida, de um notebook fechado ou de `Ctrl+C`, nada do que já foi enviado se perde. O Frost registra os blocos conforme eles são enviados, e o próximo backup pula esses blocos.
+
+## Velocidade de envio
+
+O Frost envia tão rápido quanto a sua conexão permite. Para deixar espaço para o resto, defina um limite em megabits por segundo:
+
+```sh
+frost config set upload.limit 20
+```
+
+`0` remove o limite. Ele não vale para um disco local.
 
 ## Perto de um backup agendado
 

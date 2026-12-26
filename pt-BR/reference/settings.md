@@ -54,7 +54,12 @@ Nada confere o arquivo antes de você salvar. Se ele não puder ser interpretado
 | `schedule.time` | `15:00` | O horário dos backups, no formato de 24 horas. Veja [Backups automáticos](#scheduling) |
 | `schedule.day` | `sunday` | O dia dos backups semanais, de `sunday` a `saturday` |
 | `schedule.catch_up` | `true` | Faz backup quando o computador volta depois de perder um. `false` pula os backups perdidos |
+| `keep.daily` | `0` | Mantém o snapshot mais recente de cada um destes dias e apaga o resto depois de um backup. Veja [Apagar snapshots](#deleting-snapshots) |
+| `keep.weekly` | `0` | O mesmo, por semanas |
+| `keep.monthly` | `0` | O mesmo, por meses |
 | `verify.sample` | `20` | Quantos blocos a verificação por amostragem baixa. `0` desliga a verificação |
+| `notify.failed` | `true` | Mostra uma notificação na área de trabalho quando um backup agendado falha |
+| `upload.limit` | `0` | A velocidade máxima de envio, em megabits por segundo. `0` significa sem limite |
 | `update.auto` | `true` | Instalar versões novas depois dos backups agendados. `false` só avisa sobre elas |
 | `storage.backend` | | `permafrost`, `s3`, `sftp` para [Servidor próprio](#self-hosted), ou `local` para um [disco local](#local-drive) |
 | `storage.sftp.host` | | O endereço SSH do seu servidor, como `me@nas.local`, ou um `Host` da sua configuração do SSH |

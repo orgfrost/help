@@ -11,7 +11,7 @@ S3 admite las escrituras condicionales que necesita Frost.
 1. Crea un bucket en la consola de AWS y apunta su región, como `us-east-1`.
 2. Crea un usuario de IAM para Frost y una clave de acceso para él: IAM > Users > your user > Security credentials > Create access key.
 
-Frost necesita leer, listar, escribir y borrar objetos en el bucket, aunque el único objeto que borra es el pequeño objeto de prueba que crea el asistente al conectarse. Con una política como esta basta. Cambia `my-backups` por el nombre de tu bucket:
+Frost necesita leer, listar, escribir y borrar objetos en el bucket. Borra el pequeño objeto de prueba que crea el asistente al conectarse, sus propios bloqueos y las instantáneas que tú borres. Con una política como esta basta. Cambia `my-backups` por el nombre de tu bucket:
 
 ```json
 {

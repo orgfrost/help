@@ -22,6 +22,7 @@
                 { "id": "scheduling", "title": "自动备份", "path": "zh-CN/guides/scheduling.md" },
                 { "id": "excluding-files", "title": "排除文件", "path": "zh-CN/guides/excluding-files.md" },
                 { "id": "checking-backups", "title": "检查备份", "path": "zh-CN/guides/checking-backups.md" },
+                { "id": "deleting-snapshots", "title": "删除快照", "path": "zh-CN/guides/deleting-snapshots.md" },
                 { "id": "new-computer", "title": "在新电脑上恢复", "path": "zh-CN/guides/new-computer.md" },
                 { "id": "moving-backups", "title": "迁移备份", "path": "zh-CN/guides/moving-backups.md" }
             ]

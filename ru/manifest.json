@@ -22,6 +22,7 @@
                 { "id": "scheduling", "title": "Автоматическое резервное копирование", "path": "ru/guides/scheduling.md" },
                 { "id": "excluding-files", "title": "Исключение файлов", "path": "ru/guides/excluding-files.md" },
                 { "id": "checking-backups", "title": "Проверка резервных копий", "path": "ru/guides/checking-backups.md" },
+                { "id": "deleting-snapshots", "title": "Удаление снимков", "path": "ru/guides/deleting-snapshots.md" },
                 { "id": "new-computer", "title": "Восстановление на новом компьютере", "path": "ru/guides/new-computer.md" },
                 { "id": "moving-backups", "title": "Перенос резервных копий", "path": "ru/guides/moving-backups.md" }
             ]

@@ -28,7 +28,7 @@ frost restore maple-absurd-3f1c --overwrite
 
 | Escribes | Obtienes |
 | --- | --- |
-| `latest` | La instantánea más reciente |
+| `latest` | La instantánea más reciente de este equipo |
 | `maple-absurd-3f1c`, o solo `maple` | La instantánea con ese ID, o la única cuyo ID empieza por lo que has escrito |
 | `3 days ago`, `12h`, `2w`, `1 month ago` | La instantánea más reciente en ese momento o antes |
 | `yesterday`, `today` | La instantánea más reciente hasta el final de ese día |
@@ -37,6 +37,8 @@ frost restore maple-absurd-3f1c --overwrite
 Las fechas relativas se escriben en inglés y admiten minutos (`m`), horas (`h`), días (`d`), semanas (`w`), meses (`mo`) y años (`y`), o las palabras completas. Pon entre comillas lo que lleve espacios, como `"3 days ago"`.
 
 `frost status` enumera tus instantáneas con sus ID. Si lo que escribes coincide con más de un ID, Frost te pide que escribas más caracteres.
+
+`latest` y las fechas se refieren a las instantáneas de este equipo. Si otros equipos hacen copias en el mismo almacenamiento, añade `--computer <name>` para usar las de uno de ellos. Un ID sirve para la instantánea de cualquier equipo.
 
 ## Dónde van los archivos
 

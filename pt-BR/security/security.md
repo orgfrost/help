@@ -24,6 +24,7 @@ Quem mantém o seu armazenamento, ou consegue lê-lo, vê o que está abaixo. É
 - Quais objetos são blocos, cabeçalhos de snapshot ou índices de listas de arquivos.
 - Quando você faz backup e restaura, e de qual endereço IP.
 - Quantos dados novos cada backup envia, o que dá uma ideia de quanto mudou. Um backup sem nada novo não salva snapshot, então snapshots novos indicam quando algo mudou.
+- Quando você apaga snapshots e quais objetos somem.
 - O tamanho aproximado de um arquivo pequeno depois da compactação, mas não o que ele é nem como se chama. Arquivos grandes são divididos em blocos de tamanhos diferentes, então não aparecem como um único objeto do tamanho deles.
 
 Ele não consegue verificar se você tem um determinado arquivo conhecido. Tanto os nomes dos blocos quanto os pontos de corte dependem da sua chave.

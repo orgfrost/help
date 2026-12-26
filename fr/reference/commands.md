@@ -1,6 +1,6 @@
 # Commandes
 
-Frost a huit commandes. `frost -h` les liste toutes, avec chaque option.
+Frost a neuf commandes. `frost -h` les liste toutes, avec chaque option.
 
 ## Options globales
 
@@ -49,19 +49,21 @@ frost restore [snapshot] [paths...] --beside | --to <dir> | --overwrite
 | `--to <dir>` | Restaure dans un nouveau dossier à l'intérieur de ce dossier |
 | `--overwrite` | Restaure par-dessus les originaux, en remplaçant ce qui s'y trouve. Demande d'abord confirmation |
 | `-y`, `--yes` | Ne demande pas confirmation avant d'écraser |
+| `--computer <name>` | Utilise les instantanés d'un autre ordinateur pour `latest` et les dates |
 
 ## frost status
 
 Affiche les instantanés récents, la planification et l'état de vos sauvegardes. Voir [Vérifier vos sauvegardes](#checking-backups).
 
 ```sh
-frost status [--verify] [--all]
+frost status [--verify] [--all] [--json]
 ```
 
 | Option | Effet |
 | --- | --- |
 | `--verify` | Lance d'abord une nouvelle vérification |
 | `-a`, `--all` | Liste tous les instantanés, pas seulement les 10 derniers |
+| `--json` | Affiche l'état en JSON, pour les scripts |
 
 ## frost browse
 
@@ -70,6 +72,19 @@ Ouvre le navigateur d'instantanés. Voir [Le navigateur d'instantanés](#snapsho
 ```sh
 frost browse
 ```
+
+## frost delete
+
+Supprime des instantanés et les données qu'eux seuls utilisent. Montre ce qui part et demande d'abord confirmation. Voir [Supprimer des instantanés](#deleting-snapshots).
+
+```sh
+frost delete <snapshots...> [--dry-run] [--yes]
+```
+
+| Option | Effet |
+| --- | --- |
+| `-n`, `--dry-run` | Montre ce qui serait supprimé, sans rien supprimer |
+| `-y`, `--yes` | Ne demande pas confirmation avant de supprimer |
 
 ## frost config
 

@@ -21,7 +21,7 @@ Se nada mudou desde o último backup, o Frost não salva um snapshot novo. Ele a
 
 Os IDs de snapshot têm este formato: `maple-absurd-3f1c`, duas palavras e mais quatro caracteres. [Restaurar arquivos](#restoring) explica como escolher um snapshot pelo ID ou pela data.
 
-> O Frost ainda não consegue apagar snapshots antigos, então todos ficam no armazenamento. Não apague à mão objetos da pasta do Frost no seu armazenamento e não crie regras que os façam expirar. Os snapshots compartilham blocos, e remover um único objeto pode estragar muitos snapshots.
+> Todos os snapshots ficam no armazenamento até você apagá-los ou dizer ao Frost quantos manter. Veja [Apagar snapshots](#deleting-snapshots). Não apague à mão objetos da pasta do Frost no seu armazenamento e não crie regras que os façam expirar. Os snapshots compartilham blocos, e remover um único objeto pode estragar muitos snapshots.
 
 ## Sua chave
 
@@ -31,7 +31,7 @@ Quem tiver a frase e acesso ao seu armazenamento consegue ler seus backups. Sem 
 
 ## O repositório
 
-O Frost guarda seus backups em uma única pasta do seu armazenamento, chamada repositório. Ela tem quatro tipos de objeto:
+O Frost guarda seus backups em uma única pasta do seu armazenamento, chamada repositório. Ela tem estes objetos:
 
 | Objeto | Contém |
 | --- | --- |
@@ -39,6 +39,8 @@ O Frost guarda seus backups em uma única pasta do seu armazenamento, chamada re
 | `chunks/` | Os dados e as listas dos seus arquivos, criptografados |
 | `snapshots/` | Um pequeno cabeçalho criptografado para cada snapshot: quando foi tirado, em qual computador e de quais pastas |
 | `trees/` | Quais blocos guardam a lista de arquivos de cada snapshot |
+| `locks/` | Um pequeno bloqueio criptografado enquanto há um backup ou uma exclusão em andamento, para que os computadores que compartilham o armazenamento não atrapalhem uns aos outros |
+| `deletions/` | Um pequeno registro criptografado de quais snapshots foram apagados, que seus outros computadores leem |
 
 Os nomes dos objetos são IDs com cara de aleatórios, então quem mantém o seu armazenamento nunca vê os nomes dos seus arquivos. [Segurança e privacidade](#security) lista o que o armazenamento consegue ver.
 
@@ -46,7 +48,7 @@ Em um servidor próprio ou um disco local, cada objeto é um arquivo com esse no
 
 ## O cache local
 
-O Frost mantém, em uma pasta de cache no seu computador, um registro do que já enviou, para não precisar listar todo o armazenamento a cada backup. Ele compara esse registro com o armazenamento uma vez por semana, quando o local de armazenamento muda ou depois que uma verificação encontra dados faltando.
+O Frost mantém, em uma pasta de cache no seu computador, um registro do que já enviou, para não precisar listar todo o armazenamento a cada backup. Ele compara esse registro com o armazenamento uma vez por semana, quando o local de armazenamento muda, depois que uma verificação encontra dados faltando ou depois que outro computador apaga snapshots.
 
 O cache é descartável. Se ele se perder, o próximo backup o reconstrói a partir do armazenamento e lê seus arquivos de novo. A restauração não precisa dele.
 

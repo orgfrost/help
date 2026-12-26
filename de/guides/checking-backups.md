@@ -35,17 +35,26 @@ Die erste Zeile zeigt die Version von Frost, deinen Speicher und den Fingerabdru
 | next backup | Wann das nächste automatische Backup fällig ist, oder dass automatische Backups aus sind |
 | health | Das Ergebnis der letzten Stichprobenprüfung |
 | updates | Ob Updates automatisch laufen und ob eine neue Version erschienen ist |
-| protected | Dateien und Größe des neuesten Snapshots und wie viele Snapshots du hast |
+| protected | Dateien und Größe des neuesten Snapshots und wie viele Snapshots du hast. Teilen sich mehrere Computer den Speicher, zählt nur dieser |
+| keeping | Wie viele tägliche, wöchentliche und monatliche Snapshots Frost behält, wenn du das [eingerichtet](#deleting-snapshots) hast |
 | storage | Wie viel von deinem Speicher belegt ist: bei Permafrost gemessen am Limit des Kontos, bei einem eigenen Server oder lokalen Laufwerk an der Festplatte. Eine Warnung, etwa bei fast vollem Speicher, steht davor |
 | missing | Snapshots, die dieser Computer kannte, die aber nicht mehr im Speicher liegen |
 
-Die Liste zeigt deine 10 neuesten Snapshots. Die Spalte `new` gibt an, wie viele neue Daten jeder hinzugefügt hat. Um alle aufzulisten:
+Die Liste zeigt deine 10 neuesten Snapshots. Die Spalte `new` gibt an, wie viele neue Daten jeder hinzugefügt hat. Teilen sich mehrere Computer den Speicher, zeigt die Spalte `computer`, welcher den Snapshot erstellt hat. Um alle aufzulisten:
 
 ```sh
 frost status --all
 ```
 
 Eine Zeile `scheduled` erscheint, wenn das letzte geplante Backup fehlgeschlagen ist, bevor es deine Backups erreicht hat, zusammen mit dem Grund.
+
+Für Skripte und Überwachungswerkzeuge gibt dieser Befehl dieselben Angaben als JSON aus, mit allen Snapshots:
+
+```sh
+frost status --json
+```
+
+Die [CLI-Referenz](https://github.com/orgfrost/frost/blob/main/docs/CLI.md#json-output) listet die Felder auf.
 
 ## Die Stichprobenprüfung
 
@@ -78,6 +87,6 @@ Daten, die nicht mehr auf deinem Computer liegen, lassen sich nicht erneut hochl
 
 ## Fehlende Snapshots
 
-Verschwinden Snapshots aus dem Speicher, die dieser Computer kannte, meldet `frost status` das einmal. Hast du deine Backups verschoben, verweise Frost auf den neuen Ort. Siehe [Backups verschieben](#moving-backups). Andernfalls wurden sie aus deinem Speicher gelöscht.
+Verschwinden Snapshots aus dem Speicher, die dieser Computer kannte, meldet `frost status` das einmal. Snapshots, die auf irgendeinem Computer mit Frost gelöscht wurden, zählen nicht dazu. Hast du deine Backups verschoben, verweise Frost auf den neuen Ort. Siehe [Backups verschieben](#moving-backups). Andernfalls hat etwas anderes als Frost sie aus deinem Speicher gelöscht.
 
 > Eine Stichprobenprüfung prüft nur einen Teil deiner Backups. Sie findet Probleme früh, kann aber nicht beweisen, dass sich jeder Snapshot wiederherstellen lässt. Für Dateien, die du auf keinen Fall verlieren darfst, halte zusätzlich ein zweites, unabhängiges Backup vor.

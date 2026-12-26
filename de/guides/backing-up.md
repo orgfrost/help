@@ -44,7 +44,7 @@ Mit eingeschalteten automatischen Backups musst du das nur selten selbst ausfüh
 frost backup --dry-run
 ```
 
-Ein Probelauf listet jede Datei mit neuen Daten zum Hochladen und die Gesamtmenge auf, ohne etwas hochzuladen oder einen Snapshot zu speichern. `-n` ist die Kurzform von `--dry-run`.
+Ein Probelauf listet jede Datei mit neuen Daten zum Hochladen und die Gesamtmenge auf, ohne etwas hochzuladen oder einen Snapshot zu speichern. Hast du festgelegt, wie viele Snapshots bleiben sollen, listet er auch die auf, die das nächste Backup löschen würde. `-n` ist die Kurzform von `--dry-run`.
 
 ## Optionen
 
@@ -92,6 +92,16 @@ Nach einem Backup, das einen Snapshot speichert, lädt Frost einige zufällige B
 ## Unterbrochene Backups
 
 Bricht ein Backup mittendrin ab, wegen einer verlorenen Verbindung, eines zugeklappten Laptops oder `Ctrl+C`, ist nichts von dem verloren, was schon hochgeladen wurde. Frost vermerkt die Blöcke während des Hochladens, und das nächste Backup überspringt sie.
+
+## Upload-Geschwindigkeit
+
+Frost lädt so schnell hoch, wie es deine Verbindung zulässt. Damit für alles andere Platz bleibt, leg eine Grenze in Megabit pro Sekunde fest:
+
+```sh
+frost config set upload.limit 20
+```
+
+`0` hebt die Grenze auf. Für ein lokales Laufwerk gilt sie nicht.
 
 ## Kurz vor oder nach einem geplanten Backup
 

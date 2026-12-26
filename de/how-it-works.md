@@ -21,7 +21,7 @@ Hat sich seit dem letzten Backup nichts geändert, speichert Frost keinen neuen 
 
 Snapshot-IDs sehen so aus: `maple-absurd-3f1c`, also zwei Wörter und vier weitere Zeichen. [Dateien wiederherstellen](#restoring) erklärt, wie du einen Snapshot nach ID oder nach Zeitpunkt auswählst.
 
-> Frost kann alte Snapshots noch nicht löschen, deshalb bleiben alle Snapshots im Speicher. Lösch keine Objekte aus dem Frost-Ordner in deinem Speicher von Hand und richte keine Regeln ein, die sie ablaufen lassen. Snapshots teilen sich Blöcke, und schon ein einziges entferntes Objekt kann viele Snapshots beschädigen.
+> Jeder Snapshot bleibt im Speicher, bis du ihn löschst oder Frost sagst, wie viele bleiben sollen. Siehe [Snapshots löschen](#deleting-snapshots). Lösch keine Objekte aus dem Frost-Ordner in deinem Speicher von Hand und richte keine Regeln ein, die sie ablaufen lassen. Snapshots teilen sich Blöcke, und schon ein einziges entferntes Objekt kann viele Snapshots beschädigen.
 
 ## Dein Schlüssel
 
@@ -31,7 +31,7 @@ Wer die Phrase hat und auf deinen Speicher zugreifen kann, kann deine Backups le
 
 ## Das Repository
 
-Frost legt deine Backups in einem einzigen Ordner in deinem Speicher ab, dem Repository. Es enthält vier Arten von Objekten:
+Frost legt deine Backups in einem einzigen Ordner in deinem Speicher ab, dem Repository. Es enthält diese Objekte:
 
 | Objekt | Inhalt |
 | --- | --- |
@@ -39,6 +39,8 @@ Frost legt deine Backups in einem einzigen Ordner in deinem Speicher ab, dem Rep
 | `chunks/` | Deine Dateidaten und Dateilisten, verschlüsselt |
 | `snapshots/` | Ein kleiner verschlüsselter Kopf pro Snapshot: wann er erstellt wurde, auf welchem Computer und von welchen Ordnern |
 | `trees/` | Welche Blöcke die Dateiliste jedes Snapshots enthalten |
+| `locks/` | Eine kleine verschlüsselte Sperre, solange ein Backup oder eine Löschung läuft, damit sich Computer mit gemeinsamem Speicher nicht in die Quere kommen |
+| `deletions/` | Ein kleiner verschlüsselter Vermerk, welche Snapshots gelöscht wurden, den deine anderen Computer lesen |
 
 Die Objektnamen sind zufällig aussehende IDs, wer deinen Speicher betreibt, sieht also nie deine Dateinamen. [Sicherheit und Datenschutz](#security) listet auf, was der Speicher sehen kann.
 
@@ -46,7 +48,7 @@ Auf einem eigenen Server oder einem lokalen Laufwerk ist jedes Objekt eine Datei
 
 ## Der lokale Cache
 
-Frost führt in einem Cache-Ordner auf deinem Computer Buch darüber, was es schon hochgeladen hat, damit es nicht bei jedem Backup den ganzen Speicher auflisten muss. Es gleicht diese Liste einmal pro Woche mit dem Speicher ab, außerdem nach einem Wechsel des Speicherorts oder wenn eine Prüfung fehlende Daten findet.
+Frost führt in einem Cache-Ordner auf deinem Computer Buch darüber, was es schon hochgeladen hat, damit es nicht bei jedem Backup den ganzen Speicher auflisten muss. Es gleicht diese Liste einmal pro Woche mit dem Speicher ab, außerdem nach einem Wechsel des Speicherorts, wenn eine Prüfung fehlende Daten findet oder nachdem ein anderer Computer Snapshots gelöscht hat.
 
 Der Cache ist entbehrlich. Geht er verloren, baut ihn das nächste Backup aus dem Speicher neu auf und liest deine Dateien noch einmal. Zum Wiederherstellen wird er überhaupt nicht gebraucht.
 

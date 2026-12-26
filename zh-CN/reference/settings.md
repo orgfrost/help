@@ -54,7 +54,12 @@ Frost 会用你指定的编辑器打开 `config.toml` 的一份副本；如果�
 | `schedule.time` | `15:00` | 备份运行的时间，24 小时制。参见[自动备份](#scheduling) |
 | `schedule.day` | `sunday` | 每周备份在星期几运行，`sunday` 到 `saturday` |
 | `schedule.catch_up` | `true` | 错过备份后，在电脑恢复时补一次备份。`false` 会跳过错过的备份 |
+| `keep.daily` | `0` | 最近这么多天，每天保留最新的快照，备份后删除其余的。参见[删除快照](#deleting-snapshots) |
+| `keep.weekly` | `0` | 同上，按周计算 |
+| `keep.monthly` | `0` | 同上，按月计算 |
 | `verify.sample` | `20` | 抽查时下载多少个数据块。`0` 表示关闭抽查 |
+| `notify.failed` | `true` | 计划备份失败时显示桌面通知 |
+| `upload.limit` | `0` | 上传速度的上限，单位为兆比特每秒。`0` 表示没有上限 |
 | `update.auto` | `true` | 在计划备份之后安装新的发布版本。`false` 只通知你有新版本 |
 | `storage.backend` | | `permafrost`、`s3`、用于[自托管](#self-hosted)的 `sftp`，或用于[本地磁盘](#local-drive)的 `local` |
 | `storage.sftp.host` | | 服务器的 SSH 地址，比如 `me@nas.local`，或者 SSH 配置中的某个 `Host` |

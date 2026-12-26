@@ -28,7 +28,7 @@ frost restore maple-absurd-3f1c --overwrite
 
 | You type | You get |
 | --- | --- |
-| `latest` | The newest snapshot |
+| `latest` | This computer's newest snapshot |
 | `maple-absurd-3f1c`, or just `maple` | The snapshot with that ID, or the only one whose ID starts with what you typed |
 | `3 days ago`, `12h`, `2w`, `1 month ago` | The newest snapshot at or before that time |
 | `yesterday`, `today` | The newest snapshot by the end of that day |
@@ -37,6 +37,8 @@ frost restore maple-absurd-3f1c --overwrite
 Times can use minutes (`m`), hours (`h`), days (`d`), weeks (`w`), months (`mo`) and years (`y`), or the words spelled out. Put quotes around anything with a space in it, like `"3 days ago"`.
 
 `frost status` lists your snapshots and their IDs. If what you typed matches more than one ID, Frost asks you to type more of it.
+
+`latest` and times mean snapshots from this computer. If other computers back up to the same storage, add `--computer <name>` to use one of theirs. An ID works for any computer's snapshot.
 
 ## Where files go
 

@@ -54,7 +54,12 @@ Nada comprueba el archivo antes de que lo guardes. Si no se puede interpretar, l
 | `schedule.time` | `15:00` | La hora de las copias, en formato de 24 horas. Consulta [Copias de seguridad automáticas](#scheduling) |
 | `schedule.day` | `sunday` | El día de las copias semanales, de `sunday` a `saturday` |
 | `schedule.catch_up` | `true` | Hace una copia cuando tu equipo vuelve tras perderse una. `false` se salta las copias perdidas |
+| `keep.daily` | `0` | Conserva la instantánea más reciente de cada uno de estos días y borra el resto después de una copia. Consulta [Borrar instantáneas](#deleting-snapshots) |
+| `keep.weekly` | `0` | Lo mismo, por semanas |
+| `keep.monthly` | `0` | Lo mismo, por meses |
 | `verify.sample` | `20` | Cuántos fragmentos descarga la comprobación aleatoria. `0` la desactiva |
+| `notify.failed` | `true` | Muestra una notificación de escritorio cuando falla una copia programada |
+| `upload.limit` | `0` | La velocidad máxima de subida, en megabits por segundo. `0` significa sin límite |
 | `update.auto` | `true` | Instalar versiones nuevas después de las copias programadas. `false` solo te avisa de ellas |
 | `storage.backend` | | `permafrost`, `s3`, `sftp` para [Servidor propio](#self-hosted), o `local` para un [disco local](#local-drive) |
 | `storage.sftp.host` | | La dirección SSH de tu servidor, como `me@nas.local`, o un `Host` de tu configuración de SSH |

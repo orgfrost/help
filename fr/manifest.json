@@ -22,6 +22,7 @@
                 { "id": "scheduling", "title": "Sauvegardes automatiques", "path": "fr/guides/scheduling.md" },
                 { "id": "excluding-files", "title": "Exclure des fichiers", "path": "fr/guides/excluding-files.md" },
                 { "id": "checking-backups", "title": "Vérifier vos sauvegardes", "path": "fr/guides/checking-backups.md" },
+                { "id": "deleting-snapshots", "title": "Supprimer des instantanés", "path": "fr/guides/deleting-snapshots.md" },
                 { "id": "new-computer", "title": "Récupérer sur un nouvel ordinateur", "path": "fr/guides/new-computer.md" },
                 { "id": "moving-backups", "title": "Déplacer vos sauvegardes", "path": "fr/guides/moving-backups.md" }
             ]

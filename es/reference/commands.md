@@ -1,6 +1,6 @@
 # Comandos
 
-Frost tiene ocho comandos. `frost -h` los enumera todos, con cada opción.
+Frost tiene nueve comandos. `frost -h` los enumera todos, con cada opción.
 
 ## Opciones globales
 
@@ -49,19 +49,21 @@ frost restore [snapshot] [paths...] --beside | --to <dir> | --overwrite
 | `--to <dir>` | Restaura en una carpeta nueva dentro de esta carpeta |
 | `--overwrite` | Restaura encima de los originales, sustituyendo lo que haya. Pregunta antes |
 | `-y`, `--yes` | No pregunta antes de sobrescribir |
+| `--computer <name>` | Usa las instantáneas de otro equipo para `latest` y las fechas |
 
 ## frost status
 
 Muestra las instantáneas recientes, la programación y el estado de tus copias. Consulta [Comprobar tus copias de seguridad](#checking-backups).
 
 ```sh
-frost status [--verify] [--all]
+frost status [--verify] [--all] [--json]
 ```
 
 | Opción | Qué hace |
 | --- | --- |
 | `--verify` | Hace antes una comprobación nueva |
 | `-a`, `--all` | Enumera todas las instantáneas, no solo las 10 últimas |
+| `--json` | Muestra el estado en JSON, para scripts |
 
 ## frost browse
 
@@ -70,6 +72,19 @@ Abre el explorador de instantáneas. Consulta [El explorador de instantáneas](#
 ```sh
 frost browse
 ```
+
+## frost delete
+
+Borra instantáneas y los datos que solo usan ellas. Muestra lo que se va y pregunta antes. Consulta [Borrar instantáneas](#deleting-snapshots).
+
+```sh
+frost delete <snapshots...> [--dry-run] [--yes]
+```
+
+| Opción | Qué hace |
+| --- | --- |
+| `-n`, `--dry-run` | Muestra lo que se borraría, sin borrar nada |
+| `-y`, `--yes` | No pregunta antes de borrar |
 
 ## frost config
 

@@ -44,7 +44,7 @@ Con las copias automáticas activadas, rara vez tendrás que ejecutar esto tú. 
 frost backup --dry-run
 ```
 
-Una simulación enumera cada archivo con datos nuevos que subir y el total, sin subir nada ni guardar ninguna instantánea. `-n` es la forma corta de `--dry-run`.
+Una simulación enumera cada archivo con datos nuevos que subir y el total, sin subir nada ni guardar ninguna instantánea. Si has fijado cuántas instantáneas conservar, también enumera las que borraría la próxima copia. `-n` es la forma corta de `--dry-run`.
 
 ## Opciones
 
@@ -92,6 +92,16 @@ Después de una copia que guarda una instantánea, Frost descarga unos cuantos f
 ## Copias interrumpidas
 
 Si una copia se detiene a medias, por una conexión perdida, un portátil cerrado o `Ctrl+C`, no se desperdicia nada de lo ya subido. Frost anota los fragmentos a medida que se suben, y la siguiente copia se los salta.
+
+## Velocidad de subida
+
+Frost sube tan rápido como permite tu conexión. Para dejar sitio a todo lo demás, fija un límite en megabits por segundo:
+
+```sh
+frost config set upload.limit 20
+```
+
+`0` quita el límite. No se aplica a un disco local.
 
 ## Cerca de una copia programada
 

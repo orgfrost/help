@@ -12,7 +12,7 @@ Permafrost has no folder to move, so backups can't move into or out of it this w
 
 ## Moving the repository
 
-The repository is the folder in your storage that holds `frost.repo`, `chunks/`, `snapshots/` and `trees/`. Move or copy all four, with every object inside them, and keep their names exactly as they are. Moving only `frost.repo` doesn't move your backups.
+The repository is the folder in your storage that holds `frost.repo`, `chunks/`, `snapshots/` and `trees/`, and `deletions/` if you've deleted snapshots. Move or copy all of it, with every object inside, and keep the names exactly as they are. Do it while no backup or deletion is running. Moving only `frost.repo` doesn't move your backups.
 
 Self-hosted, local drive and S3 storage all keep the same files, so you can copy a repository between them with rsync, rclone or a file manager. For example, this copies backups from a drive to a server:
 

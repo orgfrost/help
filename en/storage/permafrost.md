@@ -39,9 +39,9 @@ Permafrost's errors say why. Commands that access your backups stop with that me
 | --- | --- |
 | the Permafrost access key was rejected | The key is wrong, a newer key replaced it, or the account closed. The message says which. Use your newest key, or get a new one |
 | uploads are paused | Permafrost isn't accepting new backups for now. Restores still work. The message says why, until when, and what to do |
-| your Permafrost storage is full | The upload doesn't fit. The message says how much you store and what to do |
+| your Permafrost storage is full | The upload doesn't fit. The message says how much you store and what to do. [Deleting snapshots](#deleting-snapshots) you don't need also makes room |
 
-During setup, the first two read "Permafrost didn't accept that access key" and "Permafrost won't store backups with that access key", followed by the same reason.
+During setup, the first two read "Permafrost rejected the access key" and "Permafrost won't store backups with that access key", followed by the same reason.
 
 ## A compatible server
 

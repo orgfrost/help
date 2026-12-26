@@ -27,13 +27,23 @@ Para elegir qué restaurar de un equipo de otro tipo, como una instantánea de u
 
 Usa `--to` y no `--beside` ni `--overwrite`. `--beside` necesita que las carpetas originales existan en este equipo, y `--overwrite` necesita una instantánea del mismo tipo de equipo: macOS y Linux, o Windows.
 
-> Restaura antes de que este equipo haga su primera copia. Después, `latest` puede seleccionar una instantánea hecha en este equipo en su lugar. Si eso ya ha pasado, ejecuta `frost status` para encontrar el ID de tu instantánea antigua y restaura esa.
+> Restaura antes de que este equipo haga su primera copia. Después, `latest` se refiere a las instantáneas de este equipo. Si eso ya ha pasado, ejecuta `frost status` para ver el nombre de tu equipo antiguo y añade `--computer <name>`, o restaura la instantánea antigua por su ID.
 
 ## Dos equipos, un almacenamiento
 
 Dos equipos pueden hacer copias en el mismo almacenamiento con la misma frase de recuperación. Sus instantáneas comparten una sola lista, y los datos que tienen los dos se guardan una sola vez.
 
-En ese caso, `latest` es la instantánea más reciente de cualquiera de los dos equipos. En el explorador de instantáneas, el panel de detalles muestra qué equipo tomó cada instantánea. Para restaurar los archivos de un equipo concreto, elige su instantánea por el ID.
+`latest` y las fechas como `yesterday` se refieren a las instantáneas del equipo que estás usando. Para restaurar desde el otro, añade su nombre:
+
+```sh
+frost restore latest --computer laptop --to ~/Desktop
+```
+
+Un equipo nuevo que todavía no ha hecho ninguna copia usa las instantáneas del otro. Si hay varios, Frost te pide que indiques uno.
+
+`frost status` y el explorador de instantáneas muestran qué equipo tomó cada una. Frost distingue los equipos por su nombre, así que ponle uno distinto a cada uno. Windows y WSL en el mismo PC suelen compartir nombre.
+
+Cualquiera de los dos equipos puede borrar cualquier instantánea, así que fíjate antes en el nombre del equipo. Antes del primer borrado, actualiza Frost en los dos. Consulta [Borrar instantáneas](#deleting-snapshots).
 
 ## Si has perdido la frase
 

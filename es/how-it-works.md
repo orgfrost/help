@@ -21,7 +21,7 @@ Si nada ha cambiado desde la última copia, Frost no guarda una instantánea nue
 
 Los ID de instantánea tienen este aspecto: `maple-absurd-3f1c`, dos palabras y cuatro caracteres más. [Restaurar archivos](#restoring) explica cómo elegir una instantánea por su ID o por la fecha.
 
-> Frost todavía no puede borrar instantáneas antiguas, así que todas se quedan en el almacenamiento. No borres a mano objetos de la carpeta de Frost en tu almacenamiento ni añadas reglas que los hagan caducar. Las instantáneas comparten fragmentos, y quitar un solo objeto puede estropear muchas.
+> Todas las instantáneas se quedan en el almacenamiento hasta que las borras o le dices a Frost cuántas conservar. Consulta [Borrar instantáneas](#deleting-snapshots). No borres a mano objetos de la carpeta de Frost en tu almacenamiento ni añadas reglas que los hagan caducar. Las instantáneas comparten fragmentos, y quitar un solo objeto puede estropear muchas.
 
 ## Tu clave
 
@@ -31,7 +31,7 @@ Cualquiera que tenga la frase y acceso a tu almacenamiento puede leer tus copias
 
 ## El repositorio
 
-Frost guarda tus copias en una sola carpeta de tu almacenamiento, llamada repositorio. Contiene cuatro tipos de objeto:
+Frost guarda tus copias en una sola carpeta de tu almacenamiento, llamada repositorio. Contiene estos objetos:
 
 | Objeto | Contiene |
 | --- | --- |
@@ -39,6 +39,8 @@ Frost guarda tus copias en una sola carpeta de tu almacenamiento, llamada reposi
 | `chunks/` | Los datos y las listas de tus archivos, cifrados |
 | `snapshots/` | Una pequeña cabecera cifrada por instantánea: cuándo se tomó, en qué equipo y de qué carpetas |
 | `trees/` | Qué fragmentos contienen la lista de archivos de cada instantánea |
+| `locks/` | Un pequeño bloqueo cifrado mientras hay una copia o un borrado en marcha, para que los equipos que comparten el almacenamiento no se estorben |
+| `deletions/` | Un pequeño registro cifrado de qué instantáneas se borraron, que leen tus otros equipos |
 
 Los nombres de los objetos son ID de aspecto aleatorio, así que quien gestiona tu almacenamiento nunca ve los nombres de tus archivos. [Seguridad y privacidad](#security) detalla lo que puede ver el almacenamiento.
 
@@ -46,7 +48,7 @@ En un servidor propio o un disco local, cada objeto es un archivo con ese nombre
 
 ## La caché local
 
-Frost lleva un registro de lo que ya ha subido en una carpeta de caché de tu equipo, para no tener que listar todo tu almacenamiento en cada copia. Compara ese registro con el almacenamiento una vez por semana, cuando cambia la ubicación de almacenamiento o después de que una comprobación detecte datos que faltan.
+Frost lleva un registro de lo que ya ha subido en una carpeta de caché de tu equipo, para no tener que listar todo tu almacenamiento en cada copia. Compara ese registro con el almacenamiento una vez por semana, cuando cambia la ubicación de almacenamiento, después de que una comprobación detecte datos que faltan o después de que otro equipo borre instantáneas.
 
 La caché es prescindible. Si se pierde, la siguiente copia la reconstruye a partir del almacenamiento y vuelve a leer tus archivos. Para restaurar no se necesita en absoluto.
 

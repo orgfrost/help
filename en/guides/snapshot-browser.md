@@ -35,10 +35,13 @@ Snapshots are listed newest first, grouped by date. In a wide window, a panel be
 | Key | Does |
 | --- | --- |
 | `[enter]` | Open the snapshot's files |
-| `[d]` | Compare it with the snapshot before it |
+| `[d]` | Compare it with the same computer's snapshot before it |
 | `[m]` | Mark it. Then press `[d]` on another snapshot to compare the two |
+| `[x]` | Delete it. Frost shows how much space that frees, and `[y]` confirms |
 
 A comparison lists what was added, removed and modified between the two snapshots.
+
+Deleting can't be undone. [Deleting snapshots](#deleting-snapshots) explains what goes and what stays.
 
 ## Files
 
@@ -52,6 +55,9 @@ You see your folders and files exactly as they were in that snapshot.
 | `[a]` | Select or unselect everything in this folder |
 | `[c]` | Clear the selection |
 | `[r]` | Restore the selection, or the highlighted item if nothing's selected |
+| `[/]` | Find a file or folder by name |
+
+After `[/]`, type part of a name. Capital letters don't matter. Add a `/` to match the whole path, as in `taxes/2025`. Move through the results with `[↑]` and `[↓]`, and press `[enter]` to go to one in its folder.
 
 ## Restoring
 

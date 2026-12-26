@@ -12,7 +12,7 @@ Permafrost n'a pas de dossier à déplacer, donc vos sauvegardes ne peuvent pas 
 
 ## Déplacer le dépôt
 
-Le dépôt est le dossier de votre stockage qui contient `frost.repo`, `chunks/`, `snapshots/` et `trees/`. Déplacez ou copiez les quatre, avec tous les objets qu'ils contiennent, et gardez leurs noms exactement tels quels. Déplacer seulement `frost.repo` ne déplace pas vos sauvegardes.
+Le dépôt est le dossier de votre stockage qui contient `frost.repo`, `chunks/`, `snapshots/` et `trees/`, ainsi que `deletions/` si vous avez supprimé des instantanés. Déplacez ou copiez le tout, avec chaque objet qu'il contient, et gardez les noms exactement tels quels. Faites-le quand aucune sauvegarde ni suppression n'est en cours. Déplacer seulement `frost.repo` ne déplace pas vos sauvegardes.
 
 Un serveur auto-hébergé, un disque local et un stockage S3 contiennent tous les mêmes fichiers, donc vous pouvez copier un dépôt de l'un à l'autre avec rsync, rclone ou un gestionnaire de fichiers. Par exemple, cette commande copie des sauvegardes d'un disque vers un serveur :
 
